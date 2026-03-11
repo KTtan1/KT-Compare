@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+                <html lang="th">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>แผงควบคุมผู้ดูแล - PC Compare</title>
+                    <script src="https://cdn.tailwindcss.com"></script>
+                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Noto Sans Thai', 'Inter', sans-serif; }
+                        .sidebar-item:hover { background: rgba(220, 38, 38, 0.1); }
+                        .sidebar-item.active { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: white; }
+                        .stat-card { transition: all 0.3s ease; }
+                        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1); }
+                        .welcome-animation { animation: slideInUp 0.8s ease-out; }
+                        @keyframes slideInUp {
+                            from { opacity: 0; transform: translateY(30px); }
+                            to { opacity: 1; transform: translateY(0); }
+                        }
+                    </style>
+                </head>
+                <body class="bg-gray-50">
+                    <!-- Header -->
+                    <header class="bg-white shadow-sm border-b welcome-animation">
+                        <div class="flex items-center justify-between px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                                    <span class="text-xl font-bold text-white">PC</span>
+                                </div>
+                                <div>
+                                    <h1 class="text-2xl font-bold text-gray-900">แผงควบคุมผู้ดูแล</h1>
+                                    <p class="text-sm text-gray-600">PC Compare Admin Dashboard</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <!-- Notifications -->
+                                <button class="relative p-3 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-colors">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM10.5 3.75a6 6 0 0 1 6 6v2.25a2.25 2.25 0 0 1-2.25 2.25H7.5a2.25 2.25 0 0 1-2.25-2.25V9.75a6 6 0 0 1 6-6Z"></path>
+                                    </svg>
+                                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">5</span>
+                                </button>
+                                
+                                <!-- Admin Profile -->
+                                <div class="flex items-center space-x-3 bg-gray-50 rounded-xl px-4 py-2">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center shadow-md">
+                                        <span class="text-sm font-bold text-white">A</span>
+                                    </div>
+                                    <div class="hidden md:block">
+                                        <p class="text-sm font-semibold text-gray-900">ผู้ดูแลระบบ</p>
+                                        <p class="text-xs text-gray-600">admin@pccompare.com</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Logout -->
+                                <button onclick="adminLogout()" class="px-6 py-3 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-colors font-medium shadow-md">
+                                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                    </svg>
+                                    ออกจากระบบ
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="flex">
+                        <!-- Sidebar -->
+                        <aside class="w-72 bg-white shadow-sm h-screen sticky top-0 welcome-animation">
+                            <nav class="p-6">
+                                <div class="space-y-2">
+                                    <a href="#" class="sidebar-item active flex items-center px-4 py-4 rounded-xl font-medium">
+                                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                                        </svg>
+                                        แดshboard หลัก
+                                    </a>
+                                    
+                                    <a href="#" class="sidebar-item flex items-center px-4 py-4 rounded-xl text-gray-700 font-medium hover:text-red-600">
+                                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                        </svg>
+                                        จัดการผู้ใช้งาน
+                                    </a>
+                                    
+                                    <a href="#" class="sidebar-item flex items-center px-4 py-4 rounded-xl text-gray-700 font-medium hover:text-red-600">
+                                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                        จัดการสินค้า PC
+                                    </a>
+                                    
+                                    <a href="#" class="sidebar-item flex items-center px-4 py-4 rounded-xl text-gray-700 font-medium hover:text-red-600">
+                                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                        </svg>
+                                        รายงานและสถิติ
+                                    </a>
+                                    
+                                    <a href="#" class="sidebar-item flex items-center px-4 py-4 rounded-xl text-gray-700 font-medium hover:text-red-600">
+                                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        ตั้งค่าระบบ
+                                    </a>
+                                </div>
+                            </nav>
+                        </aside>
+
+                        <!-- Main Content -->
+                        <main class="flex-1 p-8 welcome-animation">
+                            <!-- Welcome Section -->
+                            <div class="mb-10">
+                                <div class="flex items-center mb-4">
+                                    <h2 class="text-3xl font-bold text-gray-900">ยินดีต้อนรับสู่แผงควบคุม! 🎛️</h2>
+                                    <div class="ml-4 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                                        ออนไลน์
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-lg">นี่คือภาพรวมของระบบ PC Compare ในวันนี้ - ${new Date().toLocaleDateString('th-TH')}</p>
+                            </div>
+
+                            <!-- Stats Cards -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+                                <div class="stat-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-gray-600 mb-2">ผู้ใช้ทั้งหมด</p>
+                                            <p class="text-3xl font-bold text-gray-900 mb-1">2,847</p>
+                                            <p class="text-sm text-green-600 font-medium">+15% จากเดือนที่แล้ว</p>
+                                        </div>
+                                        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+                                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-gray-600 mb-2">สินค้า PC</p>
+                                            <p class="text-3xl font-bold text-gray-900 mb-1">1,256</p>
+                                            <p class="text-sm text-green-600 font-medium">+8% จากเดือนที่แล้ว</p>
+                                        </div>
+                                        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+                                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-gray-600 mb-2">การเปรียบเทียบวันนี้</p>
+                                            <p class="text-3xl font-bold text-gray-900 mb-1">542</p>
+                                            <p class="text-sm text-blue-600 font-medium">+32% จากเมื่อวาน</p>
+                                        </div>
+                                        <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+                                            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-gray-600 mb-2">รายได้เดือนนี้</p>
+                                            <p class="text-3xl font-bold text-gray-900 mb-1">฿89,450</p>
+                                            <p class="text-sm text-green-600 font-medium">+22% จากเดือนที่แล้ว</p>
+                                        </div>
+                                        <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center">
+                                            <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <!-- Recent Users -->
+                                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                                        <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                                        </svg>
+                                        ผู้ใช้ใหม่ล่าสุด
+                                    </h3>
+                                    <div class="space-y-6">
+                                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                            <div class="flex items-center">
+                                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+                                                    <span class="text-sm font-bold text-blue-600">สม</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-sm font-semibold text-gray-900">สมชาย ใจดี</p>
+                                                    <p class="text-xs text-gray-600">somchai@email.com</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs text-gray-500 bg-white px-3 py-1 rounded-full">5 นาทีที่แล้ว</span>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                            <div class="flex items-center">
+                                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                                                    <span class="text-sm font-bold text-green-600">นร</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-sm font-semibold text-gray-900">นราธิป เก่งมาก</p>
+                                                    <p class="text-xs text-gray-600">narathip@email.com</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs text-gray-500 bg-white px-3 py-1 rounded-full">12 นาทีที่แล้ว</span>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                            <div class="flex items-center">
+                                                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+                                                    <span class="text-sm font-bold text-purple-600">อน</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-sm font-semibold text-gray-900">อนุชา รักเทค</p>
+                                                    <p class="text-xs text-gray-600">anucha@email.com</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs text-gray-500 bg-white px-3 py-1 rounded-full">25 นาทีที่แล้ว</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- System Status -->
+                                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                                        <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        สถานะระบบ
+                                    </h3>
+                                    <div class="space-y-6">
+                                        <div class="flex items-center justify-between p-4 bg-green-50 rounded-xl">
+                                            <div class="flex items-center">
+                                                <div class="w-4 h-4 bg-green-500 rounded-full mr-4"></div>
+                                                <span class="text-sm font-medium text-gray-700">เซิร์ฟเวอร์หลัก</span>
+                                            </div>
+                                            <span class="text-sm text-green-600 font-semibold bg-green-100 px-3 py-1 rounded-full">ออนไลน์</span>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between p-4 bg-green-50 rounded-xl">
+                                            <div class="flex items-center">
+                                                <div class="w-4 h-4 bg-green-500 rounded-full mr-4"></div>
+                                                <span class="text-sm font-medium text-gray-700">ฐานข้อมูล</span>
+                                            </div>
+                                            <span class="text-sm text-green-600 font-semibold bg-green-100 px-3 py-1 rounded-full">ปกติ</span>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between p-4 bg-yellow-50 rounded-xl">
+                                            <div class="flex items-center">
+                                                <div class="w-4 h-4 bg-yellow-500 rounded-full mr-4"></div>
+                                                <span class="text-sm font-medium text-gray-700">API ภายนอก</span>
+                                            </div>
+                                            <span class="text-sm text-yellow-600 font-semibold bg-yellow-100 px-3 py-1 rounded-full">ช้า</span>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between p-4 bg-green-50 rounded-xl">
+                                            <div class="flex items-center">
+                                                <div class="w-4 h-4 bg-green-500 rounded-full mr-4"></div>
+                                                <span class="text-sm font-medium text-gray-700">ระบบสำรองข้อมูล</span>
+                                            </div>
+                                            <span class="text-sm text-green-600 font-semibold bg-green-100 px-3 py-1 rounded-full">ทำงาน</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+
+                    <script>
+                        function adminLogout() {
+                            if (confirm('คุณต้องการออกจากระบบผู้ดูแลหรือไม่?')) {
+                                localStorage.removeItem('adminSession');
+                                window.location.reload();
+                            }
+                        }
+                    </script>
+                <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9711c3d8b64c4b89',t:'MTc1NTUyMzgxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+                </html>

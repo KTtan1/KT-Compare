@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="เกี่ยวกับ KTcompare - เว็บไซต์เปรียบเทียบ CPU และ GPU ช่วยจัดสเปคคอมสำหรับนักเรียนและเกมเมอร์">
+  <title>เกี่ยวกับเรา | KTcompare</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'thai': ['Noto Sans Thai', 'sans-serif'],
+            'display': ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-glow:hover {
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.15);
+    }
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-thai bg-slate-950 text-slate-100">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Background Effects -->
+   <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pulse-glow"></div>
+    <div class="absolute top-1/2 -left-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl pulse-glow" style="animation-delay: 1.5s;"></div>
+    <div class="absolute -bottom-40 right-1/4 w-72 h-72 bg-violet-500/15 rounded-full blur-3xl pulse-glow" style="animation-delay: 3s;"></div>
+   </div>
+   <main class="relative z-10 max-w-4xl mx-auto px-6 py-16 md:py-24"><!-- Header Section -->
+    <header class="text-center mb-16">
+     <div class="inline-flex items-center gap-3 mb-6 px-5 py-2.5 bg-slate-800/50 backdrop-blur-sm rounded-full border border-slate-700/50"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> <span class="text-sm text-slate-300">เว็บไซต์เปรียบเทียบอุปกรณ์คอมพิวเตอร์</span>
+     </div>
+     <h1 id="main-heading" class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"><span class="gradient-text font-display">KTcompare</span> <span class="block text-2xl md:text-3xl mt-3 text-slate-200">คืออะไร?</span></h1>
+     <p id="tagline" class="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto leading-relaxed">ผู้ช่วยเลือกอุปกรณ์คอมที่เข้าใจคุณ 🎮</p>
+    </header><!-- Main Content -->
+    <article class="space-y-8"><!-- Intro Paragraph -->
+     <section class="bg-slate-900/50 backdrop-blur-sm rounded-3xl p-8 md:p-10 border border-slate-800/50 card-glow transition-all duration-500">
+      <p class="text-lg md:text-xl leading-relaxed text-slate-300">เคยมั้ย? อยากจัดสเปคคอมแต่ไม่รู้จะเริ่มยังไง ข้อมูล <strong class="text-indigo-400">CPU</strong> กับ <strong class="text-purple-400">GPU</strong> เยอะจนตาลาย ดูรีวิวไปหลายชั่วโมงแต่ก็ยังตัดสินใจไม่ได้ว่าตัวไหนคุ้มกว่ากัน — <span class="text-slate-100">KTcompare</span> เกิดมาเพื่อแก้ปัญหานี้ครับ!</p>
+     </section><!-- Mission Statement -->
+     <section class="bg-gradient-to-br from-indigo-950/50 to-purple-950/50 backdrop-blur-sm rounded-3xl p-8 md:p-10 border border-indigo-800/30 card-glow transition-all duration-500">
+      <div class="flex items-start gap-4 mb-6">
+       <div class="flex-shrink-0 w-12 h-12 bg-indigo-500/20 rounded-2xl flex items-center justify-center float-animation">
+        <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <h2 class="text-2xl md:text-3xl font-bold text-slate-100">ทำไมต้อง KTcompare?</h2>
+      </div>
+      <p class="text-lg leading-relaxed text-slate-300">เราเข้าใจว่าไม่ใช่ทุกคนจะมีเวลานั่งศึกษาสเปคอุปกรณ์คอมพิวเตอร์ทั้งวัน โดยเฉพาะ<strong class="text-violet-400">นักเรียน</strong>ที่งบจำกัด หรือ<strong class="text-pink-400">เกมเมอร์</strong>ที่อยากได้ FPS สูงสุดในงบที่มี KTcompare จึงออกแบบมาให้ใช้งานง่าย ดูปุ๊บ — เข้าใจปั๊บ ไม่ต้องเป็นคอมพ์มาก่อนก็เลือกของได้ถูกตัว!</p>
+     </section><!-- Features Grid -->
+     <section class="grid md:grid-cols-3 gap-6"><!-- Feature 1 -->
+      <div class="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-800/50 card-glow transition-all duration-500 hover:-translate-y-1">
+       <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/25">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-slate-100 mb-3">ตารางเปรียบเทียบที่ดูง่าย</h3>
+       <p class="text-slate-400 leading-relaxed">เปรียบเทียบ CPU และ เปรียบเทียบ GPU แบบวางคู่กันเห็นชัด สเปคไหนเหนือกว่า รู้เลยทันที</p>
+      </div><!-- Feature 2 -->
+      <div class="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-800/50 card-glow transition-all duration-500 hover:-translate-y-1">
+       <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-purple-500/25">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-slate-100 mb-3">คะแนนประสิทธิภาพ</h3>
+       <p class="text-slate-400 leading-relaxed">Performance Score บอกคะแนนประสิทธิภาพคอมพิวเตอร์แบบเข้าใจง่าย ไม่ต้องอ่าน Benchmark เอง</p>
+      </div><!-- Feature 3 -->
+      <div class="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-800/50 card-glow transition-all duration-500 hover:-translate-y-1">
+       <div class="w-14 h-14 bg-gradient-to-br from-violet-500 to-violet-600 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-violet-500/25">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-slate-100 mb-3">ตัดสินใจได้เร็วขึ้น</h3>
+       <p class="text-slate-400 leading-relaxed">ไม่ต้องเสียเวลาค้นหาหลายเว็บ ข้อมูลครบ จบในที่เดียว จัดสเปคคอมได้ง่ายขึ้นแน่นอน</p>
+      </div>
+     </section><!-- Closing Statement -->
+     <section class="bg-gradient-to-r from-slate-900/80 via-indigo-950/50 to-slate-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 border border-slate-800/50 text-center card-glow transition-all duration-500">
+      <div class="max-w-2xl mx-auto">
+       <div class="text-5xl mb-6">
+        🚀
+       </div>
+       <h2 class="text-2xl md:text-3xl font-bold text-slate-100 mb-4">พร้อมจัดคอมในฝันหรือยัง?</h2>
+       <p class="text-lg text-slate-400 leading-relaxed mb-8">ไม่ว่าจะเป็นคอมสำหรับเรียนออนไลน์ ทำงาน หรือลุยเกมหนักๆ — KTcompare พร้อมเป็นผู้ช่วยให้คุณเลือกอุปกรณ์ที่ใช่ในราคาที่โอเค เพราะเราเชื่อว่า <strong class="text-indigo-400">การเลือกอุปกรณ์คอมไม่ควรยากจนปวดหัว</strong> ✨</p>
+       <div class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full text-white font-medium shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all duration-300 cursor-pointer hover:scale-105"><span><a href="/KTcompare/compare.html" class="nav-link text-gray-500 hover:text-gray-900">เริ่มเปรียบเทียบเลยไหม</a></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+       </div>
+      </div>
+     </section>
+    </article><!-- Footer -->
+    <footer class="mt-16 pt-8 border-t border-slate-800/50 text-center">
+     <p class="text-slate-500 text-sm">© 2024 KTcompare — สร้างด้วย 💜 เพื่อนักเรียนและเกมเมอร์ทุกคน</p>
+    </footer>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_heading: "KTcompare คืออะไร?",
+      tagline: "ผู้ช่วยเลือกอุปกรณ์คอมที่เข้าใจคุณ 🎮",
+      background_color: "#020617",
+      text_color: "#f1f5f9",
+      primary_color: "#6366f1",
+      secondary_color: "#8b5cf6",
+      accent_color: "#a855f7"
+    };
+
+    async function onConfigChange(config) {
+      const heading = document.getElementById('main-heading');
+      const tagline = document.getElementById('tagline');
+      
+      if (heading) {
+        const headingText = config.main_heading || defaultConfig.main_heading;
+        heading.innerHTML = `
+          <span class="gradient-text font-display">KTcompare</span>
+          <span class="block text-2xl md:text-3xl mt-3 text-slate-200">${headingText.replace('KTcompare ', '')}</span>
+        `;
+      }
+      
+      if (tagline) {
+        tagline.textContent = config.tagline || defaultConfig.tagline;
+      }
+
+      // Apply colors
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_heading", config.main_heading || defaultConfig.main_heading],
+        ["tagline", config.tagline || defaultConfig.tagline]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d6566afa41d10da',t:'MTc3MjUwNjkzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

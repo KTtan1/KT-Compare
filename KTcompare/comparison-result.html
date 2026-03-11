@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผลการเปรียบเทียบ - KT Compare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+        }
+        
+        .comparison-row:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        .comparison-row:hover {
+            background-color: #e2e8f0;
+        }
+        
+        .winner {
+            background-color: #dcfce7;
+            border-left: 4px solid #22c55e;
+        }
+        
+        .loser {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .neutral {
+            background-color: #fefce8;
+            border-left: 4px solid #eab308;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            transition: width 0.5s ease;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .radar-chart {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .card-shadow:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+        }
+        
+        .recommendation-card {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .recommendation-card.recommended {
+            border-color: #22c55e;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        }
+        
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+        
+        .score-excellent {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+        }
+        
+        .score-good {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+        }
+        
+        .score-average {
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+            color: white;
+        }
+        
+        .score-poor {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-gray-900">KT Compare</h1>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="index.html" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">หน้าหลัก</a>
+                            <a href="compare.html" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">เปรียบเทียบ</a>
+                            <a href="about.html" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">เกี่ยวกับเรา</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                   
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">ผลการเปรียบเทียบ</h1>
+            <p class="text-xl text-gray-600">เปรียบเทียบข้อมูลจำเพาะและประสิทธิภาพแบบละเอียด</p>
+        </div>
+
+        <!-- Back Button -->
+        <div class="mb-6">
+            <button onclick="goBack()" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                กลับไปเลือกสินค้า
+            </button>
+        </div>
+
+        <!-- Product Overview Cards -->
+        <div id="productOverview" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- Products will be loaded here -->
+        </div>
+
+        <!-- Overall Recommendation -->
+        <div id="overallRecommendation" class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">คำแนะนำโดยรวม</h2>
+            <div id="recommendationContent" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Recommendation will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="border-b border-gray-200">
+                <nav class="flex space-x-8 px-6">
+                    <button class="tab-button active py-4 px-2 border-b-2 border-transparent font-medium text-sm" onclick="switchTab('specs')">
+                        ข้อมูลจำเพาะ
+                    </button>
+                    <button class="tab-button py-4 px-2 border-b-2 border-transparent font-medium text-sm" onclick="switchTab('performance')">
+                        ประสิทธิภาพ
+                    </button>
+                    <button class="tab-button py-4 px-2 border-b-2 border-transparent font-medium text-sm" onclick="switchTab('price')">
+                        ราคาและคุณค่า
+                    </button>
+                    <button class="tab-button py-4 px-2 border-b-2 border-transparent font-medium text-sm" onclick="switchTab('pros-cons')">
+                        ข้อดี-ข้อเสีย
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="p-6">
+                <!-- Specifications Tab -->
+                <div id="specs-tab" class="tab-content">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">เปรียบเทียบข้อมูลจำเพาะ</h3>
+                    <div id="specsComparison" class="overflow-x-auto">
+                        <!-- Specs comparison table will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Performance Tab -->
+                <div id="performance-tab" class="tab-content hidden">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">เปรียบเทียบประสิทธิภาพ</h3>
+                    <div id="performanceComparison">
+                        <!-- Performance comparison will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Price Tab -->
+                <div id="price-tab" class="tab-content hidden">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">เปรียบเทียบราคาและคุณค่า</h3>
+                    <div id="priceComparison">
+                        <!-- Price comparison will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Pros & Cons Tab -->
+                <div id="pros-cons-tab" class="tab-content hidden">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">ข้อดีและข้อเสีย</h3>
+                    <div id="prosConsComparison">
+                        <!-- Pros & Cons will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <button onclick="shareComparison()" class="btn-primary text-white px-8 py-3 rounded-lg font-medium">
+                แชร์การเปรียบเทียบ
+            </button>
+            <button onclick="printComparison()" class="bg-gray-100 text-gray-700 px-8 py-3 rounded-lg font-medium hover:bg-gray-200">
+                พิมพ์รายงาน
+            </button>
+            <button onclick="saveComparison()" class="bg-green-100 text-green-700 px-8 py-3 rounded-lg font-medium hover:bg-green-200">
+                บันทึกการเปรียบเทียบ
+            </button>
+        </div>
+    </main>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-900">แชร์การเปรียบเทียบ</h3>
+                <button onclick="closeShareModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ลิงก์การเปรียบเทียบ</label>
+                    <div class="flex">
+                        <input type="text" id="shareLink" class="flex-1 px-3 py-2 border border-gray-300 rounded-l-lg focus:ring-blue-500 focus:border-blue-500" readonly>
+                        <button onclick="copyLink()" class="px-4 py-2 bg-blue-600 text-white rounded-r-lg hover:bg-blue-700">
+                            คัดลอก
+                        </button>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="shareToFacebook()" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        Facebook
+                    </button>
+                    <button onclick="shareToTwitter()" class="flex-1 bg-blue-400 text-white px-4 py-2 rounded-lg hover:bg-blue-500">
+                        Twitter
+                    </button>
+                    <button onclick="shareToLine()" class="flex-1 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+                        LINE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product database (same as compare.html)
+        const productDatabase = {
+            // CPU Products
+            'cpu-i9-13900k': {
+                name: 'Intel Core i9-13900K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 19900,
+                image: '🔧',
+                specs: {
+                    'Cores': '24 (8P + 16E)',
+                    'Threads': '32',
+                    'Base Clock': '3.0 GHz',
+                    'Boost Clock': '5.8 GHz',
+                    'Cache': '36MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-5600'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '40,200',
+                    'Cinebench R23 (Single)': '2,200',
+                    'Gaming Performance': '98/100',
+                    'Productivity': '100/100'
+                }
+            },
+            'cpu-i7-13700k': {
+                name: 'Intel Core i7-13700K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 15900,
+                image: '🔧',
+                specs: {
+                    'Cores': '16 (8P + 8E)',
+                    'Threads': '24',
+                    'Base Clock': '3.4 GHz',
+                    'Boost Clock': '5.4 GHz',
+                    'Cache': '30MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-5600'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '30,500',
+                    'Cinebench R23 (Single)': '2,050',
+                    'Gaming Performance': '95/100',
+                    'Productivity': '98/100'
+                }
+            },
+            'cpu-ryzen-9-7900x': {
+                name: 'AMD Ryzen 9 7900X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 16900,
+                image: '🔧',
+                specs: {
+                    'Cores': '12',
+                    'Threads': '24',
+                    'Base Clock': '4.7 GHz',
+                    'Boost Clock': '5.6 GHz',
+                    'Cache': '64MB L3',
+                    'TDP': '170W',
+                    'Socket': 'AM5',
+                    'Architecture': 'Zen 4',
+                    'Process': '5nm',
+                    'Memory Support': 'DDR5-5200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '36,800',
+                    'Cinebench R23 (Single)': '2,050',
+                    'Gaming Performance': '95/100',
+                    'Productivity': '96/100'
+                }
+            },
+            'cpu-ryzen-7700x': {
+                name: 'AMD Ryzen 7 7700X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 12900,
+                image: '🔧',
+                specs: {
+                    'Cores': '8',
+                    'Threads': '16',
+                    'Base Clock': '4.5 GHz',
+                    'Boost Clock': '5.4 GHz',
+                    'Cache': '32MB L3',
+                    'TDP': '105W',
+                    'Socket': 'AM5',
+                    'Architecture': 'Zen 4',
+                    'Process': '5nm',
+                    'Memory Support': 'DDR5-5200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '24,500',
+                    'Cinebench R23 (Single)': '1,950',
+                    'Gaming Performance': '92/100',
+                    'Productivity': '90/100'
+                }
+            },
+            'cpu-i5-13600k': {
+                name: 'Intel Core i5-13600K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 9900,
+                image: '🔧',
+                specs: {
+                    'Cores': '14 (6P + 8E)',
+                    'Threads': '20',
+                    'Base Clock': '3.5 GHz',
+                    'Boost Clock': '5.1 GHz',
+                    'Cache': '24MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-5600'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '24,300',
+                    'Cinebench R23 (Single)': '1,900',
+                    'Gaming Performance': '90/100',
+                    'Productivity': '88/100'
+                }
+            },
+            'cpu-i5-12600k': {
+                name: 'Intel Core i5-12600K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 7900,
+                image: '🔧',
+                specs: {
+                    'Cores': '10 (6P + 4E)',
+                    'Threads': '16',
+                    'Base Clock': '3.7 GHz',
+                    'Boost Clock': '4.9 GHz',
+                    'Cache': '20MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Alder Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-4800'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '22,500',
+                    'Cinebench R23 (Single)': '1,850',
+                    'Gaming Performance': '88/100',
+                    'Productivity': '85/100'
+                }
+            },
+            'cpu-ryzen-5-7600x': {
+                name: 'AMD Ryzen 5 7600X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 8900,
+                image: '🔧',
+                specs: {
+                    'Cores': '6',
+                    'Threads': '12',
+                    'Base Clock': '4.7 GHz',
+                    'Boost Clock': '5.3 GHz',
+                    'Cache': '32MB L3',
+                    'TDP': '105W',
+                    'Socket': 'AM5',
+                    'Architecture': 'Zen 4',
+                    'Process': '5nm',
+                    'Memory Support': 'DDR5-5200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '19,200',
+                    'Cinebench R23 (Single)': '1,900',
+                    'Gaming Performance': '88/100',
+                    'Productivity': '82/100'
+                }
+            },
+            'cpu-ryzen-5-5600x': {
+                name: 'AMD Ryzen 5 5600X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 5900,
+                image: '🔧',
+                specs: {
+                    'Cores': '6',
+                    'Threads': '12',
+                    'Base Clock': '3.7 GHz',
+                    'Boost Clock': '4.6 GHz',
+                    'Cache': '32MB L3',
+                    'TDP': '65W',
+                    'Socket': 'AM4',
+                    'Architecture': 'Zen 3',
+                    'Process': '7nm',
+                    'Memory Support': 'DDR4-3200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '17,800',
+                    'Cinebench R23 (Single)': '1,600',
+                    'Gaming Performance': '85/100',
+                    'Productivity': '80/100'
+                }
+            },
+            'cpu-i3-13100f': {
+                name: 'Intel Core i3-13100F',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 3490,
+                image: '🔧',
+                specs: {
+                    'Cores': '4',
+                    'Threads': '8',
+                    'Base Clock': '3.4 GHz',
+                    'Boost Clock': '4.5 GHz',
+                    'Cache': '12MB L3',
+                    'TDP': '58W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-4800'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '12,500',
+                    'Cinebench R23 (Single)': '1,750',
+                    'Gaming Performance': '75/100',
+                    'Productivity': '70/100'
+                }
+            },
+            'cpu-ryzen-3-4300g': {
+                name: 'AMD Ryzen 3 4300G',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 2990,
+                image: '🔧',
+                specs: {
+                    'Cores': '4',
+                    'Threads': '8',
+                    'Base Clock': '3.8 GHz',
+                    'Boost Clock': '4.0 GHz',
+                    'Cache': '4MB L3',
+                    'TDP': '65W',
+                    'Socket': 'AM4',
+                    'Architecture': 'Zen 2',
+                    'Process': '7nm',
+                    'Memory Support': 'DDR4-3200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '11,200',
+                    'Cinebench R23 (Single)': '1,200',
+                    'Gaming Performance': '65/100',
+                    'Productivity': '65/100'
+                }
+            },
+            // GPU Products
+            'gpu-rtx4090': {
+                name: 'NVIDIA RTX 4090',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 59900,
+                image: '🎮',
+                specs: {
+                    'CUDA Cores': '16,384',
+                    'Base Clock': '2,230 MHz',
+                    'Boost Clock': '2,520 MHz',
+                    'Memory': '24GB GDDR6X',
+                    'Memory Bus': '384-bit',
+                    'Memory Bandwidth': '1008 GB/s',
+                    'TDP': '450W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '120 FPS (avg)',
+                    '1440p Gaming': '180 FPS (avg)',
+                    '1080p Gaming': '240+ FPS (avg)',
+                    'Ray Tracing': '100/100'
+                }
+            },
+            'gpu-rtx4080': {
+                name: 'NVIDIA RTX 4080',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 42900,
+                image: '🎮',
+                specs: {
+                    'CUDA Cores': '9,728',
+                    'Base Clock': '2,205 MHz',
+                    'Boost Clock': '2,505 MHz',
+                    'Memory': '16GB GDDR6X',
+                    'Memory Bus': '256-bit',
+                    'Memory Bandwidth': '716.8 GB/s',
+                    'TDP': '320W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '90 FPS (avg)',
+                    '1440p Gaming': '140 FPS (avg)',
+                    '1080p Gaming': '200+ FPS (avg)',
+                    'Ray Tracing': '95/100'
+                }
+            },
+            'gpu-rx7900xtx': {
+                name: 'AMD Radeon RX 7900 XTX',
+                category: 'GPU',
+                brand: 'AMD',
+                price: 35900,
+                image: '🎮',
+                specs: {
+                    'Stream Processors': '6,144',
+                    'Game Clock': '2,300 MHz',
+                    'Boost Clock': '2,500 MHz',
+                    'Memory': '24GB GDDR6',
+                    'Memory Bus': '384-bit',
+                    'Memory Bandwidth': '960 GB/s',
+                    'TDP': '355W',
+                    'Architecture': 'RDNA 3',
+                    'Process': '5nm TSMC',
+                    'Ray Tracing': 'RDNA 3 RT'
+                },
+                performance: {
+                    '4K Gaming': '85 FPS (avg)',
+                    '1440p Gaming': '130 FPS (avg)',
+                    '1080p Gaming': '180 FPS (avg)',
+                    'Ray Tracing': '80/100'
+                }
+            },
+            'gpu-rtx4070ti': {
+                name: 'NVIDIA RTX 4070 Ti',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 28900,
+                image: '🎮',
+                specs: {
+                    'CUDA Cores': '7,680',
+                    'Base Clock': '2,310 MHz',
+                    'Boost Clock': '2,610 MHz',
+                    'Memory': '12GB GDDR6X',
+                    'Memory Bus': '192-bit',
+                    'Memory Bandwidth': '504.2 GB/s',
+                    'TDP': '285W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '75 FPS (avg)',
+                    '1440p Gaming': '120 FPS (avg)',
+                    '1080p Gaming': '165 FPS (avg)',
+                    'Ray Tracing': '85/100'
+                }
+            },
+            'gpu-rx7700xt': {
+                name: 'AMD Radeon RX 7700 XT',
+                category: 'GPU',
+                brand: 'AMD',
+                price: 18900,
+                image: '🎮',
+                specs: {
+                    'Stream Processors': '3,456',
+                    'Game Clock': '2,171 MHz',
+                    'Boost Clock': '2,544 MHz',
+                    'Memory': '12GB GDDR6',
+                    'Memory Bus': '192-bit',
+                    'Memory Bandwidth': '432 GB/s',
+                    'TDP': '245W',
+                    'Architecture': 'RDNA 3',
+                    'Process': '5nm TSMC',
+                    'Ray Tracing': 'RDNA 3 RT'
+                },
+                performance: {
+                    '4K Gaming': '60 FPS (avg)',
+                    '1440p Gaming': '100 FPS (avg)',
+                    '1080p Gaming': '140 FPS (avg)',
+                    'Ray Tracing': '70/100'
+                }
+            },
+            'gpu-rtx4060ti': {
+                name: 'NVIDIA RTX 4060 Ti',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 19900,
+                image: '🎮',
+                specs: {
+                    'CUDA Cores': '4,352',
+                    'Base Clock': '2,310 MHz',
+                    'Boost Clock': '2,535 MHz',
+                    'Memory': '16GB GDDR6',
+                    'Memory Bus': '128-bit',
+                    'Memory Bandwidth': '288 GB/s',
+                    'TDP': '165W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '50 FPS (avg)',
+                    '1440p Gaming': '85 FPS (avg)',
+                    '1080p Gaming': '130 FPS (avg)',
+                    'Ray Tracing': '75/100'
+                }
+            },
+            'gpu-rtx3060ti': {
+                name: 'NVIDIA RTX 3060 Ti',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 14900,
+                image: '🎮',
+                specs: {
+                    'CUDA Cores': '4,864',
+                    'Base Clock': '1,410 MHz',
+                    'Boost Clock': '1,665 MHz',
+                    'Memory': '8GB GDDR6',
+                    'Memory Bus': '256-bit',
+                    'Memory Bandwidth': '448 GB/s',
+                    'TDP': '200W',
+                    'Architecture': 'Ampere',
+                    'Process': '8nm Samsung',
+                    'Ray Tracing': 'Gen 2'
+                },
+                performance: {
+                    '4K Gaming': '45 FPS (avg)',
+                    '1440p Gaming': '80 FPS (avg)',
+                    '1080p Gaming': '120 FPS (avg)',
+                    'Ray Tracing': '70/100'
+                }
+            },
+            'gpu-rx6600xt': {
+                name: 'AMD Radeon RX 6600 XT',
+                category: 'GPU',
+                brand: 'AMD',
+                price: 11900,
+                image: '🎮',
+                specs: {
+                    'Stream Processors': '2,048',
+                    'Game Clock': '2,359 MHz',
+                    'Boost Clock': '2,589 MHz',
+                    'Memory': '8GB GDDR6',
+                    'Memory Bus': '128-bit',
+                    'Memory Bandwidth': '256 GB/s',
+                    'TDP': '160W',
+                    'Architecture': 'RDNA 2',
+                    'Process': '7nm TSMC',
+                    'Ray Tracing': 'RDNA 2 RT'
+                },
+                performance: {
+                    '4K Gaming': '35 FPS (avg)',
+                    '1440p Gaming': '70 FPS (avg)',
+                    '1080p Gaming': '110 FPS (avg)',
+                    'Ray Tracing': '60/100'
+                }
+            },
+            'gpu-gtx1660super': {
+                name: 'NVIDIA GTX 1660 Super',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 8900,
+                image: '🎮',
+                specs: {
+                    'CUDA Cores': '1,408',
+                    'Base Clock': '1,530 MHz',
+                    'Boost Clock': '1,785 MHz',
+                    'Memory': '6GB GDDR6',
+                    'Memory Bus': '192-bit',
+                    'Memory Bandwidth': '336 GB/s',
+                    'TDP': '125W',
+                    'Architecture': 'Turing',
+                    'Process': '12nm TSMC',
+                    'Ray Tracing': 'None'
+                },
+                performance: {
+                    '4K Gaming': '25 FPS (avg)',
+                    '1440p Gaming': '50 FPS (avg)',
+                    '1080p Gaming': '85 FPS (avg)',
+                    'Ray Tracing': '0/100'
+                }
+            },
+            // RAM Products
+            'ram-corsair-dominator': {
+                name: 'Corsair Dominator Platinum RGB 32GB',
+                category: 'RAM',
+                brand: 'Corsair',
+                price: 8900,
+                image: '💾',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR5',
+                    'Speed': '5600 MHz',
+                    'Latency': 'CL36',
+                    'Voltage': '1.25V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum + RGB',
+                    'Profile': 'XMP 3.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '89.6 GB/s',
+                    'Gaming Performance': '95/100',
+                    'Productivity': '98/100'
+                }
+            },
+            'ram-gskill-z5': {
+                name: 'G.Skill Trident Z5 32GB',
+                category: 'RAM',
+                brand: 'G.Skill',
+                price: 6900,
+                image: '💾',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR5',
+                    'Speed': '6000 MHz',
+                    'Latency': 'CL30',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum',
+                    'Profile': 'XMP 3.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '96 GB/s',
+                    'Gaming Performance': '92/100',
+                    'Productivity': '95/100'
+                }
+            },
+            'ram-corsair-lpx': {
+                name: 'Corsair Vengeance LPX 32GB',
+                category: 'RAM',
+                brand: 'Corsair',
+                price: 3900,
+                image: '💾',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '88/100',
+                    'Productivity': '85/100'
+                }
+            },
+            'ram-teamgroup-vulcan': {
+                name: 'Team T-Force Vulcan Z 32GB',
+                category: 'RAM',
+                brand: 'Team',
+                price: 3290,
+                image: '💾',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Gray',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '87/100',
+                    'Productivity': '90/100'
+                }
+            },
+            'ram-crucial-ballistix': {
+                name: 'Crucial Ballistix 16GB',
+                category: 'RAM',
+                brand: 'Crucial',
+                price: 2190,
+                image: '💾',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3600 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Black',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '57.6 GB/s',
+                    'Gaming Performance': '85/100',
+                    'Productivity': '82/100'
+                }
+            },
+            'ram-adata-xpg': {
+                name: 'ADATA XPG Spectrix D60G 16GB',
+                category: 'RAM',
+                brand: 'ADATA',
+                price: 2190,
+                image: 'image/ADATA XPG Spectrix D60G 16GB',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3600 MHz',
+                    'Latency': 'CL18',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'RGB Aluminum',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '57.6 GB/s',
+                    'Gaming Performance': '90/100',
+                    'Productivity': '88/100'
+                }
+            },
+            'ram-kingston-fury': {
+                name: 'Kingston Fury Beast 16GB',
+                category: 'RAM',
+                brand: 'Kingston',
+                price: 1890,
+                image: '💾',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Black',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '82/100',
+                    'Productivity': '80/100'
+                }
+            },
+            'ram-gskill-ripjaws': {
+                name: 'G.Skill Ripjaws V 16GB',
+                category: 'RAM',
+                brand: 'G.Skill',
+                price: 1690,
+                image: '💾',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '85/100',
+                    'Productivity': '82/100'
+                }
+            },
+            // Motherboard Products
+            'mb-asus-z790e': {
+                name: 'ASUS ROG Strix Z790-E Gaming WiFi',
+                category: 'Motherboard',
+                brand: 'ASUS',
+                price: 18900,
+                image: '🔌',
+                specs: {
+                    'Socket': 'LGA1700',
+                    'Chipset': 'Intel Z790',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR5-7800+ (OC)',
+                    'PCIe Slots': '3x PCIe 5.0 x16, 1x PCIe 4.0 x16',
+                    'M.2 Slots': '4x M.2 (PCIe 4.0)',
+                    'USB Ports': '10x USB-A, 4x USB-C',
+                    'Network': '2.5Gb Ethernet, WiFi 6E',
+                    'Audio': 'SupremeFX 7.1'
+                },
+                features: [
+                    'AI Overclocking',
+                    'ASUS OptiMem III',
+                    'ProCool II Power Connectors',
+                    'Q-Design Features',
+                    'Aura Sync RGB'
+                ]
+            },
+            'mb-msi-x670e': {
+                name: 'MSI MAG X670E Tomahawk WiFi',
+                category: 'Motherboard',
+                brand: 'MSI',
+                price: 12900,
+                image: '🔌',
+                specs: {
+                    'Socket': 'AM5',
+                    'Chipset': 'AMD X670E',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR5-6400+ (OC)',
+                    'PCIe Slots': '2x PCIe 5.0 x16, 2x PCIe 4.0 x1',
+                    'M.2 Slots': '4x M.2 (PCIe 4.0)',
+                    'USB Ports': '8x USB-A, 3x USB-C',
+                    'Network': '2.5Gb Ethernet, WiFi 6E',
+                    'Audio': 'Realtek ALC4080'
+                },
+                features: [
+                    'Steel Armor PCIe Slots',
+                    'Extended Heatsink Design',
+                    'DDR5 Boost',
+                    'Mystic Light RGB'
+                ]
+            },
+            'mb-gigabyte-b650': {
+                name: 'Gigabyte B650 Aorus Elite AX',
+                category: 'Motherboard',
+                brand: 'Gigabyte',
+                price: 6900,
+                image: '🔌',
+                specs: {
+                    'Socket': 'AM5',
+                    'Chipset': 'AMD B650',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR5-6400+ (OC)',
+                    'PCIe Slots': '1x PCIe 5.0 x16, 2x PCIe 4.0 x1',
+                    'M.2 Slots': '3x M.2 (PCIe 4.0)',
+                    'USB Ports': '8x USB-A, 2x USB-C',
+                    'Network': 'Realtek 2.5Gb Ethernet, WiFi 6E',
+                    'Audio': 'Realtek ALC1220'
+                },
+                features: [
+                    'Smart Fan 6',
+                    'Ultra Durable Design',
+                    'RGB Fusion 2.0',
+                    'Q-Flash Plus'
+                ]
+            },
+            'mb-msi-b550': {
+                name: 'MSI MAG B550 Tomahawk',
+                category: 'Motherboard',
+                brand: 'MSI',
+                price: 5490,
+                image: '🔌',
+                specs: {
+                    'Socket': 'AM4',
+                    'Chipset': 'AMD B550',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR4',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR4-4400+ (OC)',
+                    'PCIe Slots': '2x PCIe 4.0 x16, 3x PCIe 3.0 x1',
+                    'M.2 Slots': '2x M.2 (PCIe 4.0)',
+                    'USB Ports': '8x USB-A, 2x USB-C',
+                    'Network': 'Realtek 2.5Gb Ethernet',
+                    'Audio': 'Realtek ALC1200'
+                },
+                features: [
+                    'Steel Armor PCIe Slots',
+                    'Core Boost Technology',
+                    'DDR4 Boost',
+                    'Mystic Light RGB'
+                ]
+            },
+            'mb-asrock-b760m': {
+                name: 'ASRock B760M Pro RS',
+                category: 'Motherboard',
+                brand: 'ASRock',
+                price: 3490,
+                image: '🔌',
+                specs: {
+                    'Socket': 'LGA1700',
+                    'Chipset': 'Intel B760',
+                    'Form Factor': 'Micro-ATX',
+                    'Memory Slots': '4x DDR4/DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR4-3200, DDR5-4800',
+                    'PCIe Slots': '1x PCIe 5.0 x16, 2x PCIe 3.0 x1',
+                    'M.2 Slots': '2x M.2 (PCIe 4.0)',
+                    'USB Ports': '6x USB-A, 2x USB-C',
+                    'Network': 'Gigabit Ethernet',
+                    'Audio': 'Realtek ALC897'
+                },
+                features: [
+                    'Steel Slot Armor',
+                    'Polychrome RGB',
+                    'Dr.MOS Power Design',
+                    'Full Spike Protection'
+                ]
+            },
+            'mb-asus-b450': {
+                name: 'ASUS TUF Gaming B450M-Pro S',
+                category: 'Motherboard',
+                brand: 'ASUS',
+                price: 2990,
+                image: '🔌',
+                specs: {
+                    'Socket': 'AM4',
+                    'Chipset': 'AMD B450',
+                    'Form Factor': 'Micro-ATX',
+                    'Memory Slots': '4x DDR4',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR4-3200+ (OC)',
+                    'PCIe Slots': '1x PCIe 3.0 x16, 2x PCIe 2.0 x1',
+                    'M.2 Slots': '1x M.2 (PCIe 3.0)',
+                    'USB Ports': '6x USB-A, 1x USB-C',
+                    'Network': 'Realtek Gigabit Ethernet',
+                    'Audio': 'Realtek ALC887'
+                },
+                features: [
+                    'TUF Protection',
+                    'SafeSlot Core',
+                    'ESD Guards',
+                    'TUF LANGuard'
+                ]
+            }
+        };
+
+        // Global variables
+        let comparisonData = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadComparisonData();
+            if (comparisonData.length === 2) {
+                renderComparison();
+            } else {
+                showError();
+            }
+        });
+
+        // Load comparison data from localStorage
+        function loadComparisonData() {
+            const stored = localStorage.getItem('comparisonData');
+            if (stored) {
+                comparisonData = JSON.parse(stored);
+            }
+        }
+
+        // Show error if no comparison data
+        function showError() {
+            document.querySelector('main').innerHTML = `
+                <div class="text-center py-20">
+                    <div class="text-6xl mb-6">❌</div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">ไม่พบข้อมูลการเปรียบเทียบ</h2>
+                    <p class="text-xl text-gray-600 mb-8">กรุณาเลือกสินค้า 2 รายการจากหน้าเปรียบเทียบ</p>
+                    <a href="compare.html" class="btn-primary text-white px-8 py-3 rounded-lg font-medium inline-block">
+                        ไปหน้าเปรียบเทียบ
+                    </a>
+                </div>
+            `;
+        }
+
+        // Render comparison
+        function renderComparison() {
+            renderProductOverview();
+            renderOverallRecommendation();
+            renderSpecsComparison();
+            renderPerformanceComparison();
+            renderPriceComparison();
+            renderProsConsComparison();
+        }
+
+        // Render product overview cards
+        function renderProductOverview() {
+            const container = document.getElementById('productOverview');
+            
+            container.innerHTML = comparisonData.map((product, index) => `
+                <div class="bg-white rounded-lg shadow-lg p-6 card-shadow">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">${product.image}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">${product.name}</h3>
+                        <div class="flex items-center justify-center space-x-2 text-sm text-gray-600 mb-4">
+                            <span>${product.brand}</span>
+                            <span>•</span>
+                            <span>${product.category}</span>
+                        </div>
+                        <div class="text-2xl font-bold text-blue-600">฿${product.price.toLocaleString()}</div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <div class="score-circle ${getScoreClass(calculateOverallScore(product))} mx-auto mb-2">
+                                ${calculateOverallScore(product)}/100
+                            </div>
+                            <p class="text-sm text-gray-600">คะแนนรวม</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            ${Object.entries(product.specs).slice(0, 4).map(([key, value]) => `
+                                <div>
+                                    <div class="text-gray-600">${key}</div>
+                                    <div class="font-medium">${value}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Calculate overall score
+        function calculateOverallScore(product) {
+            if (product.performance) {
+                const perfValues = Object.values(product.performance);
+                const scores = perfValues.filter(val => val.includes('/100')).map(val => parseInt(val));
+                if (scores.length > 0) {
+                    return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+                }
+            }
+            
+            // Fallback scoring based on price range and category
+            const priceScore = Math.min(100, Math.round((product.price / 1000) * 2));
+            return Math.min(95, Math.max(60, priceScore));
+        }
+
+        // Get score class for styling
+        function getScoreClass(score) {
+            if (score >= 90) return 'score-excellent';
+            if (score >= 80) return 'score-good';
+            if (score >= 70) return 'score-average';
+            return 'score-poor';
+        }
+
+        // Render overall recommendation
+        function renderOverallRecommendation() {
+            const container = document.getElementById('recommendationContent');
+            const product1 = comparisonData[0];
+            const product2 = comparisonData[1];
+            
+            const score1 = calculateOverallScore(product1);
+            const score2 = calculateOverallScore(product2);
+            const recommended = score1 >= score2 ? product1 : product2;
+            const alternative = score1 >= score2 ? product2 : product1;
+            
+            container.innerHTML = `
+                <div class="recommendation-card recommended p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">🏆</span>
+                        <h3 class="text-xl font-bold text-green-800">แนะนำ</h3>
+                    </div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">${recommended.image}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">${recommended.name}</h4>
+                            <p class="text-green-700">฿${recommended.price.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center text-green-700">
+                            <span class="mr-2">✓</span>
+                            <span>ประสิทธิภาพดีกว่า</span>
+                        </div>
+                        <div class="flex items-center text-green-700">
+                            <span class="mr-2">✓</span>
+                            <span>คุณค่าต่อเงินสูงกว่า</span>
+                        </div>
+                        <div class="flex items-center text-green-700">
+                            <span class="mr-2">✓</span>
+                            <span>เหมาะสำหรับการใช้งานทั่วไป</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recommendation-card p-6 rounded-lg border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">🥈</span>
+                        <h3 class="text-xl font-bold text-gray-800">ทางเลือก</h3>
+                    </div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">${alternative.image}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">${alternative.name}</h4>
+                            <p class="text-gray-700">฿${alternative.price.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center text-gray-600">
+                            <span class="mr-2">•</span>
+                            <span>ราคาถูกกว่า ฿${Math.abs(recommended.price - alternative.price).toLocaleString()}</span>
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="mr-2">•</span>
+                            <span>เหมาะสำหรับงบประมาณจำกัด</span>
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <span class="mr-2">•</span>
+                            <span>ประสิทธิภาพยังคงดี</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render specs comparison
+        function renderSpecsComparison() {
+            const container = document.getElementById('specsComparison');
+            const product1 = comparisonData[0];
+            const product2 = comparisonData[1];
+            
+            // Get all unique spec keys and ensure both products show all specs
+            const allSpecs = new Set([
+                ...Object.keys(product1.specs),
+                ...Object.keys(product2.specs)
+            ]);
+            
+            let tableHTML = `
+                <div class="overflow-hidden rounded-lg border border-gray-200">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-blue-50 to-indigo-50">
+                                <th class="px-6 py-4 text-left font-bold text-gray-900 border-r border-gray-200">รายการข้อมูลจำเพาะ</th>
+                                <th class="px-6 py-4 text-center font-bold text-gray-900 border-r border-gray-200">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <span class="text-2xl">${product1.image}</span>
+                                        <div class="text-left">
+                                            <div class="font-bold">${product1.name}</div>
+                                            <div class="text-sm text-blue-600 font-medium">฿${product1.price.toLocaleString()}</div>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="px-6 py-4 text-center font-bold text-gray-900">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <span class="text-2xl">${product2.image}</span>
+                                        <div class="text-left">
+                                            <div class="font-bold">${product2.name}</div>
+                                            <div class="text-sm text-blue-600 font-medium">฿${product2.price.toLocaleString()}</div>
+                                        </div>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            Array.from(allSpecs).forEach((spec, index) => {
+                const value1 = product1.specs[spec] || '-';
+                const value2 = product2.specs[spec] || '-';
+                const comparison = compareSpecValues(spec, value1, value2);
+                
+                // Add icons for better visual indication
+                let icon1 = '', icon2 = '';
+                if (comparison.winner === 1) {
+                    icon1 = '<span class="text-green-500 mr-2">🏆</span>';
+                } else if (comparison.winner === 2) {
+                    icon2 = '<span class="text-green-500 mr-2">🏆</span>';
+                }
+                
+                tableHTML += `
+                    <tr class="comparison-row border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 font-semibold text-gray-900 border-r border-gray-200 bg-gray-50">
+                            ${spec}
+                        </td>
+                        <td class="px-6 py-4 text-center border-r border-gray-200 ${comparison.winner === 1 ? 'winner' : comparison.winner === 0 ? 'neutral' : 'loser'}">
+                            <div class="flex items-center justify-center">
+                                ${icon1}
+                                <span class="font-medium">${value1}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-center ${comparison.winner === 2 ? 'winner' : comparison.winner === 0 ? 'neutral' : 'loser'}">
+                            <div class="flex items-center justify-center">
+                                ${icon2}
+                                <span class="font-medium">${value2}</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Summary Cards -->
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-3xl">${product1.image}</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900">${product1.name}</h4>
+                                <p class="text-sm text-gray-600">${product1.brand} • ${product1.category}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">ราคา</span>
+                                <span class="font-bold text-blue-600">฿${product1.price.toLocaleString()}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">คะแนนรวม</span>
+                                <div class="score-circle ${getScoreClass(calculateOverallScore(product1))} !w-12 !h-12 !text-sm">
+                                    ${calculateOverallScore(product1)}
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-gray-200">
+                                <p class="text-xs text-gray-500">
+                                    จำนวนข้อมูลจำเพาะ: ${Object.keys(product1.specs).length} รายการ
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-3xl">${product2.image}</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900">${product2.name}</h4>
+                                <p class="text-sm text-gray-600">${product2.brand} • ${product2.category}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">ราคา</span>
+                                <span class="font-bold text-blue-600">฿${product2.price.toLocaleString()}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">คะแนนรวม</span>
+                                <div class="score-circle ${getScoreClass(calculateOverallScore(product2))} !w-12 !h-12 !text-sm">
+                                    ${calculateOverallScore(product2)}
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-gray-200">
+                                <p class="text-xs text-gray-500">
+                                    จำนวนข้อมูลจำเพาะ: ${Object.keys(product2.specs).length} รายการ
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comparison Legend -->
+                <div class="mt-6 bg-gray-50 rounded-lg p-4">
+                    <h5 class="font-bold text-gray-900 mb-3">คำอธิบายสัญลักษณ์</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 bg-green-200 border-l-4 border-green-500 rounded"></div>
+                            <span>🏆 ดีกว่า - ค่าที่สูงกว่าหรือดีกว่า</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 bg-red-200 border-l-4 border-red-500 rounded"></div>
+                            <span>ต่ำกว่า - ค่าที่ต่ำกว่าหรือด้อยกว่า</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 bg-yellow-200 border-l-4 border-yellow-500 rounded"></div>
+                            <span>เท่ากัน - ค่าที่ใกล้เคียงกัน</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = tableHTML;
+        }
+
+        // Compare spec values
+        function compareSpecValues(spec, value1, value2) {
+            if (value1 === '-' || value2 === '-') {
+                return { winner: 0 }; // neutral if one is missing
+            }
+            
+            // Extract numbers for comparison
+            const num1 = parseFloat(value1.replace(/[^0-9.]/g, ''));
+            const num2 = parseFloat(value2.replace(/[^0-9.]/g, ''));
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                return { winner: 0 }; // neutral if can't parse numbers
+            }
+            
+            // For certain specs, lower is better (TDP, Latency)
+            const lowerIsBetter = ['TDP', 'Latency'].some(term => spec.includes(term));
+            
+            if (lowerIsBetter) {
+                return { winner: num1 < num2 ? 1 : num1 > num2 ? 2 : 0 };
+            } else {
+                return { winner: num1 > num2 ? 1 : num1 < num2 ? 2 : 0 };
+            }
+        }
+
+        // Render performance comparison
+        function renderPerformanceComparison() {
+            const container = document.getElementById('performanceComparison');
+            const product1 = comparisonData[0];
+            const product2 = comparisonData[1];
+            
+            if (!product1.performance || !product2.performance) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <div class="text-4xl mb-4">📊</div>
+                        <p>ไม่มีข้อมูลประสิทธิภาพสำหรับสินค้าเหล่านี้</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Get all unique performance keys
+            const allPerf = new Set([
+                ...Object.keys(product1.performance),
+                ...Object.keys(product2.performance)
+            ]);
+            
+            let perfHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-4">เปรียบเทียบประสิทธิภาพ</h4>
+                        <div class="space-y-4">
+            `;
+            
+            Array.from(allPerf).forEach(perf => {
+                const value1 = product1.performance[perf] || '0';
+                const value2 = product2.performance[perf] || '0';
+                
+                // Extract numeric values for progress bars
+                let num1 = parseFloat(value1.replace(/[^0-9.]/g, ''));
+                let num2 = parseFloat(value2.replace(/[^0-9.]/g, ''));
+                
+                // Handle percentage values
+                if (value1.includes('/100')) {
+                    num1 = parseInt(value1);
+                    num2 = parseInt(value2);
+                }
+                
+                const max = Math.max(num1, num2, 100);
+                const percent1 = (num1 / max) * 100;
+                const percent2 = (num2 / max) * 100;
+                
+                perfHTML += `
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-gray-900">${perf}</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-600 w-32">${product1.name.split(' ').slice(0, 2).join(' ')}</span>
+                                <div class="flex-1 progress-bar">
+                                    <div class="progress-fill bg-blue-500" style="width: ${percent1}%"></div>
+                                </div>
+                                <span class="text-sm font-medium w-16 text-right">${value1}</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-600 w-32">${product2.name.split(' ').slice(0, 2).join(' ')}</span>
+                                <div class="flex-1 progress-bar">
+                                    <div class="progress-fill bg-green-500" style="width: ${percent2}%"></div>
+                                </div>
+                                <span class="text-sm font-medium w-16 text-right">${value2}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            perfHTML += `
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-4">สรุปประสิทธิภาพ</h4>
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium">${product1.name}</span>
+                                    <div class="score-circle ${getScoreClass(calculateOverallScore(product1))}">
+                                        ${calculateOverallScore(product1)}
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium">${product2.name}</span>
+                                    <div class="score-circle ${getScoreClass(calculateOverallScore(product2))}">
+                                        ${calculateOverallScore(product2)}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                                <h5 class="font-bold text-blue-900 mb-2">💡 คำแนะนำ</h5>
+                                <p class="text-sm text-blue-800">
+                                    ${generatePerformanceRecommendation(product1, product2)}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = perfHTML;
+        }
+
+        // Generate performance recommendation
+        function generatePerformanceRecommendation(product1, product2) {
+            const score1 = calculateOverallScore(product1);
+            const score2 = calculateOverallScore(product2);
+            
+            if (Math.abs(score1 - score2) < 5) {
+                return `ทั้งสองสินค้ามีประสิทธิภาพใกล้เคียงกัน ควรพิจารณาจากราคาและคุณสมบัติเพิ่มเติม`;
+            } else if (score1 > score2) {
+                return `${product1.name} มีประสิทธิภาพดีกว่า เหมาะสำหรับงานที่ต้องการประสิทธิภาพสูง`;
+            } else {
+                return `${product2.name} มีประสิทธิภาพดีกว่า เหมาะสำหรับงานที่ต้องการประสิทธิภาพสูง`;
+            }
+        }
+
+        // Render price comparison
+        function renderPriceComparison() {
+            const container = document.getElementById('priceComparison');
+            const product1 = comparisonData[0];
+            const product2 = comparisonData[1];
+            
+            const priceDiff = Math.abs(product1.price - product2.price);
+            const cheaperProduct = product1.price < product2.price ? product1 : product2;
+            const expensiveProduct = product1.price > product2.price ? product1 : product2;
+            
+            const score1 = calculateOverallScore(product1);
+            const score2 = calculateOverallScore(product2);
+            
+            const valueScore1 = (score1 / product1.price) * 10000;
+            const valueScore2 = (score2 / product2.price) * 10000;
+            
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-6">เปรียบเทียบราคา</h4>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white border rounded-lg p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">${product1.image}</span>
+                                        <span class="font-medium">${product1.name}</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-2xl font-bold text-blue-600">฿${product1.price.toLocaleString()}</div>
+                                        ${product1.price < product2.price ? '<div class="text-sm text-green-600">ถูกกว่า ฿' + priceDiff.toLocaleString() + '</div>' : ''}
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-600">
+                                    คะแนนคุณค่าต่อเงิน: ${valueScore1.toFixed(1)}
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border rounded-lg p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">${product2.image}</span>
+                                        <span class="font-medium">${product2.name}</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-2xl font-bold text-blue-600">฿${product2.price.toLocaleString()}</div>
+                                        ${product2.price < product1.price ? '<div class="text-sm text-green-600">ถูกกว่า ฿' + priceDiff.toLocaleString() + '</div>' : ''}
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-600">
+                                    คะแนนคุณค่าต่อเงิน: ${valueScore2.toFixed(1)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-6">วิเคราะห์คุณค่า</h4>
+                        
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-bold text-gray-900 mb-2">💰 ความแตกต่างของราคา</h5>
+                                    <p class="text-sm text-gray-700">
+                                        ${expensiveProduct.name} แพงกว่า ${cheaperProduct.name} อยู่ ฿${priceDiff.toLocaleString()} 
+                                        (${((priceDiff / cheaperProduct.price) * 100).toFixed(1)}%)
+                                    </p>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-gray-900 mb-2">📊 คุณค่าต่อเงิน</h5>
+                                    <p class="text-sm text-gray-700">
+                                        ${valueScore1 > valueScore2 ? product1.name : product2.name} 
+                                        ให้คุณค่าต่อเงินที่ดีกว่า
+                                    </p>
+                                </div>
+                                
+                                <div class="p-4 bg-yellow-50 rounded-lg">
+                                    <h5 class="font-bold text-yellow-900 mb-2">💡 คำแนะนำ</h5>
+                                    <p class="text-sm text-yellow-800">
+                                        ${generatePriceRecommendation(product1, product2, valueScore1, valueScore2)}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate price recommendation
+        function generatePriceRecommendation(product1, product2, valueScore1, valueScore2) {
+            const priceDiff = Math.abs(product1.price - product2.price);
+            const percentDiff = (priceDiff / Math.min(product1.price, product2.price)) * 100;
+            
+            if (percentDiff < 10) {
+                return `ราคาใกล้เคียงกัน ควรเลือกตามประสิทธิภาพและคุณสมบัติที่ต้องการ`;
+            } else if (valueScore1 > valueScore2) {
+                return `${product1.name} ให้คุณค่าต่อเงินที่ดีกว่า แนะนำสำหรับผู้ที่ต้องการประสิทธิภาพคุ้มค่า`;
+            } else {
+                return `${product2.name} ให้คุณค่าต่อเงินที่ดีกว่า แนะนำสำหรับผู้ที่ต้องการประสิทธิภาพคุ้มค่า`;
+            }
+        }
+
+        // Render pros and cons comparison
+        function renderProsConsComparison() {
+            const container = document.getElementById('prosConsComparison');
+            const product1 = comparisonData[0];
+            const product2 = comparisonData[1];
+            
+            const analysis1 = generateProsAndCons(product1, product2);
+            const analysis2 = generateProsAndCons(product2, product1);
+            
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white border rounded-lg p-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <span class="text-2xl">${product1.image}</span>
+                            <h4 class="text-lg font-bold text-gray-900">${product1.name}</h4>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h5 class="font-bold text-green-700 mb-3 flex items-center">
+                                    <span class="mr-2">✅</span>
+                                    ข้อดี
+                                </h5>
+                                <ul class="space-y-2">
+                                    ${analysis1.pros.map(pro => `
+                                        <li class="flex items-start space-x-2 text-sm">
+                                            <span class="text-green-500 mt-1">•</span>
+                                            <span>${pro}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-bold text-red-700 mb-3 flex items-center">
+                                    <span class="mr-2">❌</span>
+                                    ข้อเสีย
+                                </h5>
+                                <ul class="space-y-2">
+                                    ${analysis1.cons.map(con => `
+                                        <li class="flex items-start space-x-2 text-sm">
+                                            <span class="text-red-500 mt-1">•</span>
+                                            <span>${con}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border rounded-lg p-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <span class="text-2xl">${product2.image}</span>
+                            <h4 class="text-lg font-bold text-gray-900">${product2.name}</h4>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h5 class="font-bold text-green-700 mb-3 flex items-center">
+                                    <span class="mr-2">✅</span>
+                                    ข้อดี
+                                </h5>
+                                <ul class="space-y-2">
+                                    ${analysis2.pros.map(pro => `
+                                        <li class="flex items-start space-x-2 text-sm">
+                                            <span class="text-green-500 mt-1">•</span>
+                                            <span>${pro}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-bold text-red-700 mb-3 flex items-center">
+                                    <span class="mr-2">❌</span>
+                                    ข้อเสีย
+                                </h5>
+                                <ul class="space-y-2">
+                                    ${analysis2.cons.map(con => `
+                                        <li class="flex items-start space-x-2 text-sm">
+                                            <span class="text-red-500 mt-1">•</span>
+                                            <span>${con}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate pros and cons
+        function generateProsAndCons(product, competitor) {
+            const pros = [];
+            const cons = [];
+            
+            // Price comparison
+            if (product.price < competitor.price) {
+                pros.push(`ราคาถูกกว่า ฿${(competitor.price - product.price).toLocaleString()}`);
+            } else if (product.price > competitor.price) {
+                cons.push(`ราคาแพงกว่า ฿${(product.price - competitor.price).toLocaleString()}`);
+            }
+            
+            // Performance comparison
+            const score = calculateOverallScore(product);
+            const competitorScore = calculateOverallScore(competitor);
+            
+            if (score > competitorScore) {
+                pros.push('ประสิทธิภาพโดยรวมดีกว่า');
+            } else if (score < competitorScore) {
+                cons.push('ประสิทธิภาพโดยรวมต่ำกว่า');
+            }
+            
+            // Category-specific pros and cons
+            if (product.category === 'CPU') {
+                // CPU specific analysis
+                const cores = parseInt(product.specs['Cores'] || '0');
+                const competitorCores = parseInt(competitor.specs['Cores'] || '0');
+                
+                if (cores > competitorCores) {
+                    pros.push('จำนวน Core มากกว่า เหมาะสำหรับ Multitasking');
+                }
+                
+                const tdp = parseInt(product.specs['TDP'] || '999');
+                const competitorTdp = parseInt(competitor.specs['TDP'] || '999');
+                
+                if (tdp < competitorTdp) {
+                    pros.push('ใช้พลังงานน้อยกว่า ประหยัดไฟ');
+                } else if (tdp > competitorTdp) {
+                    cons.push('ใช้พลังงานมากกว่า อาจต้องการระบบระบายความร้อนที่ดี');
+                }
+            } else if (product.category === 'GPU') {
+                // GPU specific analysis
+                const memory = product.specs['Memory'] || '';
+                const competitorMemory = competitor.specs['Memory'] || '';
+                
+                const memorySize = parseInt(memory.replace(/[^0-9]/g, ''));
+                const competitorMemorySize = parseInt(competitorMemory.replace(/[^0-9]/g, ''));
+                
+                if (memorySize > competitorMemorySize) {
+                    pros.push('VRAM มากกว่า เหมาะสำหรับเกมความละเอียดสูง');
+                }
+                
+                if (product.specs['Ray Tracing'] && product.specs['Ray Tracing'] !== 'None') {
+                    pros.push('รองรับ Ray Tracing สำหรับกราฟิกสมจริง');
+                }
+            } else if (product.category === 'RAM') {
+                // RAM specific analysis
+                const speed = parseInt(product.specs['Speed'] || '0');
+                const competitorSpeed = parseInt(competitor.specs['Speed'] || '0');
+                
+                if (speed > competitorSpeed) {
+                    pros.push('ความเร็วสูงกว่า ประสิทธิภาพดีขึ้น');
+                }
+                
+                if (product.specs['Type'] === 'DDR5' && competitor.specs['Type'] === 'DDR4') {
+                    pros.push('เป็น DDR5 รุ่นใหม่ ประสิทธิภาพดีกว่า DDR4');
+                } else if (product.specs['Type'] === 'DDR4' && competitor.specs['Type'] === 'DDR5') {
+                    cons.push('เป็น DDR4 รุ่นเก่า ประสิทธิภาพต่ำกว่า DDR5');
+                }
+            }
+            
+            // Brand reputation
+            const premiumBrands = ['ASUS', 'MSI', 'Corsair', 'G.Skill'];
+            if (premiumBrands.includes(product.brand)) {
+                pros.push('แบรนด์ที่มีชื่อเสียง คุณภาพเชื่อถือได้');
+            }
+            
+            // Warranty
+            if (product.specs['Warranty'] === 'Lifetime') {
+                pros.push('รับประกันตลอดชีวิต');
+            }
+            
+            // Add generic pros/cons if lists are too short
+            if (pros.length < 3) {
+                pros.push('คุณภาพการผลิตดี');
+                pros.push('เหมาะสำหรับการใช้งานทั่วไป');
+            }
+            
+            if (cons.length < 2) {
+                cons.push('อาจมีทางเลือกที่ดีกว่าในราคาใกล้เคียง');
+            }
+            
+            return { pros: pros.slice(0, 4), cons: cons.slice(0, 3) };
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Go back to comparison page
+        function goBack() {
+            window.history.back();
+        }
+
+        // Share comparison
+        function shareComparison() {
+            const modal = document.getElementById('shareModal');
+            const shareLink = document.getElementById('shareLink');
+            
+            // Generate share link (in real app, this would be a proper URL)
+            const url = window.location.href;
+            shareLink.value = url;
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Close share modal
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.add('hidden');
+        }
+
+        // Copy link
+        function copyLink() {
+            const shareLink = document.getElementById('shareLink');
+            shareLink.select();
+            document.execCommand('copy');
+            
+            showNotification('คัดลอกลิงก์แล้ว', 'success');
+        }
+
+        // Share to social media
+        function shareToFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(`เปรียบเทียบ ${comparisonData[0].name} vs ${comparisonData[1].name}`);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`, '_blank');
+        }
+
+        function shareToTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(`เปรียบเทียบ ${comparisonData[0].name} vs ${comparisonData[1].name}`);
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank');
+        }
+
+        function shareToLine() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(`เปรียบเทียบ ${comparisonData[0].name} vs ${comparisonData[1].name}`);
+            window.open(`https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`, '_blank');
+        }
+
+        // Print comparison
+        function printComparison() {
+            window.print();
+        }
+
+        // Save comparison
+        function saveComparison() {
+            const savedComparisons = JSON.parse(localStorage.getItem('savedComparisons') || '[]');
+            const comparisonId = Date.now().toString();
+            
+            const comparisonToSave = {
+                id: comparisonId,
+                date: new Date().toISOString(),
+                products: comparisonData,
+                title: `${comparisonData[0].name} vs ${comparisonData[1].name}`
+            };
+            
+            savedComparisons.push(comparisonToSave);
+            localStorage.setItem('savedComparisons', JSON.stringify(savedComparisons));
+            
+            showNotification('บันทึกการเปรียบเทียบแล้ว', 'success');
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-white z-50 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const shareModal = document.getElementById('shareModal');
+            
+            if (event.target === shareModal) {
+                closeShareModal();
+            }
+        }
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeShareModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9711a4ded1875805',t:'MTc1NTUyMjU0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

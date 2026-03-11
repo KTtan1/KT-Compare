@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KT Compare - เปรียบเทียบอุปกรณ์คอมพิวเตอร์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+        }
+        
+        .nav-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .hover-lift {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-1px);
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            border-color: #667eea;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white nav-shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-gray-900">KT Compare</h1>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="index.html" class="nav-link text-gray-900 font-medium">หน้าหลัก</a>
+                            <a href="compare.html" class="nav-link text-gray-500 hover:text-gray-900">เปรียบเทียบ</a>
+                            <a href="/test.html" class="nav-link text-gray-500 hover:text-gray-900">เกี่ยวกับเรา</a>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <button class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                        <a href="loing.html" class="nav-link text-gray-500 hover:text-gray-900">เข้าสู่ระบบ</a>
+                       
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="min-h-screen bg-gray-50 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-8">
+                    KT Compare
+                </h1>
+                <a href="compare.html" class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg hover-lift inline-block mb-12">
+                    เริ่มเปรียบเทียบ
+                </a>
+            </div>
+
+            <!-- CPU Section -->
+            <section class="mb-16">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">CPU</h2>
+                    <a href="compare.html?category=cpu" class="text-blue-600 hover:text-blue-800 font-medium">ดูทั้งหมด →</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+<div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Intel Core i9-13900K.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+
+                            <h3 class="font-semibold text-gray-900 mb-2">Intel Core i9-13900K</h3>
+                            <p class="text-sm text-gray-600 mb-3">24 cores, 32 threads, 3.0-5.8 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿19,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-i9-13900k')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-i9-13900k')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Intel Core i7-13700K.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Intel Core i7-13700K</h3>
+                            <p class="text-sm text-gray-600 mb-3">16 cores, 24 threads, 3.4-5.4 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿15,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-i7-13700k')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-i7-13700k')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD Ryzen 9 7900X.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD Ryzen 9 7900X</h3>
+                            <p class="text-sm text-gray-600 mb-3">12 cores, 24 threads, 4.7-5.6 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿16,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-ryzen-9-7900x')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-ryzen-9-7900x')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                               <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD Ryzen 7 7700X.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD Ryzen 7 7700X</h3>
+                            <p class="text-sm text-gray-600 mb-3">8 cores, 16 threads, 4.5-5.4 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿12,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-ryzen-7700x')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-ryzen-7700x')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Intel Core i5-13600K.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Intel Core i5-13600K</h3>
+                            <p class="text-sm text-gray-600 mb-3">14 cores, 20 threads, 3.5-5.1 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿9,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-i5-13600k')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-i5-13600k')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Intel Core i5-12600K.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Intel Core i5-12600K</h3>
+                            <p class="text-sm text-gray-600 mb-3">10 cores, 16 threads, 3.7-4.9 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿7,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-i5-12600k')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-i5-12600k')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD Ryzen 5 7600X.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD Ryzen 5 7600X</h3>
+                            <p class="text-sm text-gray-600 mb-3">6 cores, 12 threads, 4.7-5.3 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿8,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-ryzen-5-7600x')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-ryzen-5-7600x')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD Ryzen 5 5600X.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD Ryzen 5 5600X</h3>
+                            <p class="text-sm text-gray-600 mb-3">6 cores, 12 threads, 3.7-4.6 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿5,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-ryzen-5-5600x')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-ryzen-5-5600x')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Intel Core i3-13100F.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Intel Core i3-13100F</h3>
+                            <p class="text-sm text-gray-600 mb-3">4 cores, 8 threads, 3.4-4.5 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿3,490</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-i3-13100f')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-i3-13100f')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD Ryzen 3 4300G.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD Ryzen 3 4300G</h3>
+                            <p class="text-sm text-gray-600 mb-3">4 cores, 8 threads, 3.8-4.0 GHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿2,990</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('cpu-ryzen-3-4300g')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('cpu-ryzen-3-4300g')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GPU Section -->
+            <section class="mb-16">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">GPU</h2>
+                    <a href="compare.html?category=gpu" class="text-blue-600 hover:text-blue-800 font-medium">ดูทั้งหมด →</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/NVIDIA RTX 4090.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">NVIDIA RTX 4090</h3>
+                            <p class="text-sm text-gray-600 mb-3">24GB GDDR6X, 2520 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿59,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rtx4090')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rtx4090')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/NVIDIA RTX 4080.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">NVIDIA RTX 4080</h3>
+                            <p class="text-sm text-gray-600 mb-3">16GB GDDR6X, 2505 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿42,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rtx4080')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rtx4080')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD RX 7900 XTX.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD RX 7900 XTX</h3>
+                            <p class="text-sm text-gray-600 mb-3">24GB GDDR6, 2500 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿35,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rx7900xtx')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rx7900xtx')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/NVIDIA RTX 4070 Ti.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">NVIDIA RTX 4070 Ti</h3>
+                            <p class="text-sm text-gray-600 mb-3">12GB GDDR6X, 2610 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿28,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rtx4070ti')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rtx4070ti')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                             <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD RX 7700 XT.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD RX 7700 XT</h3>
+                            <p class="text-sm text-gray-600 mb-3">12GB GDDR6, 2544 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿18,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rx7700xt')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rx7700xt')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/NVIDIA RTX 4060 Ti.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">NVIDIA RTX 4060 Ti</h3>
+                            <p class="text-sm text-gray-600 mb-3">16GB GDDR6, 2535 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿19,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rtx4060ti')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rtx4060ti')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/NVIDIA RTX 4060 Ti.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">NVIDIA RTX 3060 Ti</h3>
+                            <p class="text-sm text-gray-600 mb-3">8GB GDDR6, 1665 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿14,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rtx3060ti')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rtx3060ti')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                           <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/AMD RX 6600 XT.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">AMD RX 6600 XT</h3>
+                            <p class="text-sm text-gray-600 mb-3">8GB GDDR6, 2589 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿11,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-rx6600xt')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-rx6600xt')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                             <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/NVIDIA GTX 1660 Super.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">NVIDIA GTX 1660 Super</h3>
+                            <p class="text-sm text-gray-600 mb-3">6GB GDDR6, 1785 MHz</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿8,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('gpu-gtx1660super')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('gpu-gtx1660super')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RAM Section -->
+            <section class="mb-16">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">RAM</h2>
+                    <a href="compare.html?category=ram" class="text-blue-600 hover:text-blue-800 font-medium">ดูทั้งหมด →</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Corsair Dominator RGB 32GB.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Corsair Dominator RGB 32GB</h3>
+                            <p class="text-sm text-gray-600 mb-3">32GB DDR5-5600, CL36</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿8,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-corsair-dominator')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-corsair-dominator')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                             <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/G.Skill Trident Z5 32GB.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">G.Skill Trident Z5 32GB</h3>
+                            <p class="text-sm text-gray-600 mb-3">32GB DDR5-6000, CL30</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿6,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-gskill-z5')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-gskill-z5')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Corsair Vengeance LPX 32GB.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Corsair Vengeance LPX 32GB</h3>
+                            <p class="text-sm text-gray-600 mb-3">32GB DDR4-3200, CL16</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿3,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-corsair-lpx')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-corsair-lpx')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Team T-Force Vulcan Z 32GB.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Team T-Force Vulcan Z 32GB</h3>
+                            <p class="text-sm text-gray-600 mb-3">32GB DDR4-3200, CL16</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿3,290</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-teamgroup-vulcan')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-teamgroup-vulcan')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Crucial Ballistix 16GB.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Crucial Ballistix 16GB</h3>
+                            <p class="text-sm text-gray-600 mb-3">16GB DDR4-3600, CL16</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿2,190</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-crucial-ballistix')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-crucial-ballistix')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/ADATA XPG Spectrix D60G.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">ADATA XPG Spectrix D60G</h3>
+                            <p class="text-sm text-gray-600 mb-3">16GB DDR4-3600, CL18</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿2,190</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-adata-xpg')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-adata-xpg')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Kingston Fury Beast 16GB.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Kingston Fury Beast 16GB</h3>
+                            <p class="text-sm text-gray-600 mb-3">16GB DDR4-3200, CL16</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿1,890</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-kingston-fury')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-kingston-fury')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/G.Skill Ripjaws V 16GB.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">G.Skill Ripjaws V 16GB</h3>
+                            <p class="text-sm text-gray-600 mb-3">16GB DDR4-3200, CL16</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿1,690</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('ram-gskill-ripjaws')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('ram-gskill-ripjaws')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Motherboard Section -->
+            <section class="mb-16">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">Motherboard</h2>
+                    <a href="compare.html?category=motherboard" class="text-blue-600 hover:text-blue-800 font-medium">ดูทั้งหมด →</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                             <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/ASUS ROG Strix Z790-E.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">ASUS ROG Strix Z790-E</h3>
+                            <p class="text-sm text-gray-600 mb-3">LGA1700, DDR5, WiFi 6E</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿18,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('mb-asus-z790e')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('mb-asus-z790e')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/MSI MAG X670E Tomahawk.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">MSI MAG X670E Tomahawk</h3>
+                            <p class="text-sm text-gray-600 mb-3">AM5, DDR5, WiFi 6E</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿12,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('mb-msi-x670e')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('mb-msi-x670e')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/Gigabyte B650 Aorus Elite.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Gigabyte B650 Aorus Elite</h3>
+                            <p class="text-sm text-gray-600 mb-3">AM5, DDR5, PCIe 5.0</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿6,900</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('mb-gigabyte-b650')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('mb-gigabyte-b650')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/MSI MAG B550 Tomahawk.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">MSI MAG B550 Tomahawk</h3>
+                            <p class="text-sm text-gray-600 mb-3">AM4, DDR4, 2.5Gb Ethernet</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿5,490</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('mb-msi-b550')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('mb-msi-b550')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/ASRock B760M Pro RS.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">ASRock B760M Pro RS</h3>
+                            <p class="text-sm text-gray-600 mb-3">LGA1700, DDR4/DDR5</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿3,490</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('mb-asrock-b760m')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('mb-asrock-b760m')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card hover-lift">
+                        <div class="mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+    <img src="images/ASUS TUF Gaming B450M.jfif" alt="Intel Core i9" class="w-16 h-16 object-contain">
+</div>
+                            <h3 class="font-semibold text-gray-900 mb-2">ASUS TUF Gaming B450M</h3>
+                            <p class="text-sm text-gray-600 mb-3">AM4, DDR4, TUF Protection</p>
+                            <div class="text-lg font-bold text-blue-600 mb-4">฿2,990</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProductDetails('mb-asus-b450')" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-sm hover:bg-gray-200">
+                                รายละเอียด
+                            </button>
+                            <button onclick="addToCompare('mb-asus-b450')" class="flex-1 btn-primary text-white px-3 py-2 rounded-lg text-sm">
+                                เปรียบเทียบ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">KT Compare</h3>
+                    <p class="text-gray-400">
+                        เครื่องมือเปรียบเทียบอุปกรณ์คอมพิวเตอร์
+                        ที่แม่นยำและครบครันที่สุด
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">หมวดหมู่</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="compare.html?category=cpu" class="hover:text-white">CPU</a></li>
+                        <li><a href="compare.html?category=gpu" class="hover:text-white">GPU</a></li>
+                        <li><a href="compare.html?category=ram" class="hover:text-white">RAM</a></li>
+                        <li><a href="compare.html?category=motherboard" class="hover:text-white">Motherboard</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">เกี่ยวกับ</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white">เกี่ยวกับเรา</a></li>
+                        <li><a href="contact.html" class="hover:text-white">ติดต่อเรา</a></li>
+                        <li><a href="privacy.html" class="hover:text-white">นโยบายความเป็นส่วนตัว</a></li>
+                        <li><a href="terms.html" class="hover:text-white">ข้อกำหนดการใช้งาน</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ติดตาม</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Facebook</a></li>
+                        <li><a href="#" class="hover:text-white">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white">YouTube</a></li>
+                        <li><a href="#" class="hover:text-white">Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 KT Compare. สงวนลิขสิทธิ์.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Details Modal -->
+    <div id="productDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" style="display: none;">
+        <div class="bg-white rounded-lg p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="productTitle" class="text-2xl font-bold text-gray-900">รายละเอียดสินค้า</h2>
+                <button onclick="closeProductDetails()" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            
+            <div id="productDetailsContent">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Panel -->
+    <div id="comparisonPanel" class="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg transform translate-y-full transition-transform duration-300 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <h3 class="font-semibold text-gray-900">เปรียบเทียบ (<span id="compareCount">0</span>/4)</h3>
+                    <div id="compareItems" class="flex space-x-2 overflow-x-auto"></div>
+                </div>
+                <div class="flex space-x-3">
+                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200" onclick="clearComparison()">
+                        ล้างทั้งหมด
+                    </button>
+                    <button class="btn-primary text-white px-6 py-2 rounded-lg disabled:opacity-50" onclick="showDetailedComparison()" disabled id="compareBtn">
+                        เปรียบเทียบ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product database with detailed specifications
+        const productDatabase = {
+            // CPU Products
+            'cpu-i9-13900k': {
+                name: 'Intel Core i9-13900K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 19900,
+                image: '<img src="images/Intel Core i9-13900K.jfif">',
+                specs: {
+                    'Cores': '24 (8P + 16E)',
+                    'Threads': '32',
+                    'Base Clock': '3.0 GHz',
+                    'Boost Clock': '5.8 GHz',
+                    'Cache': '36MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-5600'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '40,200',
+                    'Cinebench R23 (Single)': '2,200',
+                    'Gaming Performance': '98/100',
+                    'Productivity': '100/100'
+                }
+            },
+            'cpu-i7-13700k': {
+                name: 'Intel Core i7-13700K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 15900,
+                image: '<img src="images/Intel Core i7-13700K.jfif">',
+                specs: {
+                    'Cores': '16 (8P + 8E)',
+                    'Threads': '24',
+                    'Base Clock': '3.4 GHz',
+                    'Boost Clock': '5.4 GHz',
+                    'Cache': '30MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-5600'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '30,500',
+                    'Cinebench R23 (Single)': '2,050',
+                    'Gaming Performance': '95/100',
+                    'Productivity': '98/100'
+                }
+            },
+            'cpu-ryzen-9-7900x': {
+                name: 'AMD Ryzen 9 7900X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 16900,
+                image: '<img src="images/AMD Ryzen 9 7900X.jfif">',
+                specs: {
+                    'Cores': '12',
+                    'Threads': '24',
+                    'Base Clock': '4.7 GHz',
+                    'Boost Clock': '5.6 GHz',
+                    'Cache': '64MB L3',
+                    'TDP': '170W',
+                    'Socket': 'AM5',
+                    'Architecture': 'Zen 4',
+                    'Process': '5nm',
+                    'Memory Support': 'DDR5-5200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '36,800',
+                    'Cinebench R23 (Single)': '2,050',
+                    'Gaming Performance': '95/100',
+                    'Productivity': '96/100'
+                }
+            },
+            'cpu-ryzen-7700x': {
+                name: 'AMD Ryzen 7 7700X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 12900,
+                image: '<img src="images/AMD Ryzen 7 7700X.jfif">',
+                specs: {
+                    'Cores': '8',
+                    'Threads': '16',
+                    'Base Clock': '4.5 GHz',
+                    'Boost Clock': '5.4 GHz',
+                    'Cache': '32MB L3',
+                    'TDP': '105W',
+                    'Socket': 'AM5',
+                    'Architecture': 'Zen 4',
+                    'Process': '5nm',
+                    'Memory Support': 'DDR5-5200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '24,500',
+                    'Cinebench R23 (Single)': '1,950',
+                    'Gaming Performance': '92/100',
+                    'Productivity': '90/100'
+                }
+            },
+            'cpu-i5-13600k': {
+                name: 'Intel Core i5-13600K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 9900,
+                image: '<img src="images/Intel Core i5-13600K.jfif">',
+                specs: {
+                    'Cores': '14 (6P + 8E)',
+                    'Threads': '20',
+                    'Base Clock': '3.5 GHz',
+                    'Boost Clock': '5.1 GHz',
+                    'Cache': '24MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-5600'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '24,300',
+                    'Cinebench R23 (Single)': '1,900',
+                    'Gaming Performance': '90/100',
+                    'Productivity': '88/100'
+                }
+            },
+            'cpu-i5-12600k': {
+                name: 'Intel Core i5-12600K',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 7900,
+                image: '<img src="images/Intel Core i5-12600K.jfif">',
+                specs: {
+                    'Cores': '10 (6P + 4E)',
+                    'Threads': '16',
+                    'Base Clock': '3.7 GHz',
+                    'Boost Clock': '4.9 GHz',
+                    'Cache': '20MB L3',
+                    'TDP': '125W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Alder Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-4800'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '22,500',
+                    'Cinebench R23 (Single)': '1,850',
+                    'Gaming Performance': '88/100',
+                    'Productivity': '85/100'
+                }
+            },
+            'cpu-ryzen-5-7600x': {
+                name: 'AMD Ryzen 5 7600X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 8900,
+                image: '<img src="images/AMD Ryzen 5 7600X.jfif">',
+                specs: {
+                    'Cores': '6',
+                    'Threads': '12',
+                    'Base Clock': '4.7 GHz',
+                    'Boost Clock': '5.3 GHz',
+                    'Cache': '32MB L3',
+                    'TDP': '105W',
+                    'Socket': 'AM5',
+                    'Architecture': 'Zen 4',
+                    'Process': '5nm',
+                    'Memory Support': 'DDR5-5200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '19,200',
+                    'Cinebench R23 (Single)': '1,900',
+                    'Gaming Performance': '88/100',
+                    'Productivity': '82/100'
+                }
+            },
+            'cpu-ryzen-5-5600x': {
+                name: 'AMD Ryzen 5 5600X',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 5900,
+                image: '<img src="images/AMD Ryzen 5 5600X.jfif">',
+                specs: {
+                    'Cores': '6',
+                    'Threads': '12',
+                    'Base Clock': '3.7 GHz',
+                    'Boost Clock': '4.6 GHz',
+                    'Cache': '32MB L3',
+                    'TDP': '65W',
+                    'Socket': 'AM4',
+                    'Architecture': 'Zen 3',
+                    'Process': '7nm',
+                    'Memory Support': 'DDR4-3200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '17,800',
+                    'Cinebench R23 (Single)': '1,600',
+                    'Gaming Performance': '85/100',
+                    'Productivity': '80/100'
+                }
+            },
+            'cpu-i3-13100f': {
+                name: 'Intel Core i3-13100F',
+                category: 'CPU',
+                brand: 'Intel',
+                price: 3490,
+                image: '<img src="images/Intel Core i3-13100F.jfif">',
+                specs: {
+                    'Cores': '4',
+                    'Threads': '8',
+                    'Base Clock': '3.4 GHz',
+                    'Boost Clock': '4.5 GHz',
+                    'Cache': '12MB L3',
+                    'TDP': '58W',
+                    'Socket': 'LGA1700',
+                    'Architecture': 'Raptor Lake',
+                    'Process': '10nm',
+                    'Memory Support': 'DDR4-3200, DDR5-4800'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '12,500',
+                    'Cinebench R23 (Single)': '1,750',
+                    'Gaming Performance': '75/100',
+                    'Productivity': '70/100'
+                }
+            },
+            'cpu-ryzen-3-4300g': {
+                name: 'AMD Ryzen 3 4300G',
+                category: 'CPU',
+                brand: 'AMD',
+                price: 2990,
+                image: '<img src="images/AMD Ryzen 3 4300G.jfif">',
+                specs: {
+                    'Cores': '4',
+                    'Threads': '8',
+                    'Base Clock': '3.8 GHz',
+                    'Boost Clock': '4.0 GHz',
+                    'Cache': '4MB L3',
+                    'TDP': '65W',
+                    'Socket': 'AM4',
+                    'Architecture': 'Zen 2',
+                    'Process': '7nm',
+                    'Memory Support': 'DDR4-3200'
+                },
+                performance: {
+                    'Cinebench R23 (Multi)': '11,200',
+                    'Cinebench R23 (Single)': '1,200',
+                    'Gaming Performance': '65/100',
+                    'Productivity': '65/100'
+                }
+            },
+            // GPU Products
+            'gpu-rtx4090': {
+                name: 'NVIDIA RTX 4090',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 59900,
+                image: '<img src="images/NVIDIA RTX 4090.jfif">',
+                specs: {
+                    'CUDA Cores': '16,384',
+                    'Base Clock': '2,230 MHz',
+                    'Boost Clock': '2,520 MHz',
+                    'Memory': '24GB GDDR6X',
+                    'Memory Bus': '384-bit',
+                    'Memory Bandwidth': '1008 GB/s',
+                    'TDP': '450W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '120 FPS (avg)',
+                    '1440p Gaming': '180 FPS (avg)',
+                    '1080p Gaming': '240+ FPS (avg)',
+                    'Ray Tracing': '100/100'
+                }
+            },
+            'gpu-rtx4080': {
+                name: 'NVIDIA RTX 4080',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 42900,
+                image: '<img src="images/NVIDIA RTX 4080.jfif">',
+                specs: {
+                    'CUDA Cores': '9,728',
+                    'Base Clock': '2,205 MHz',
+                    'Boost Clock': '2,505 MHz',
+                    'Memory': '16GB GDDR6X',
+                    'Memory Bus': '256-bit',
+                    'Memory Bandwidth': '716.8 GB/s',
+                    'TDP': '320W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '90 FPS (avg)',
+                    '1440p Gaming': '140 FPS (avg)',
+                    '1080p Gaming': '200+ FPS (avg)',
+                    'Ray Tracing': '95/100'
+                }
+            },
+            'gpu-rx7900xtx': {
+                name: 'AMD Radeon RX 7900 XTX',
+                category: 'GPU',
+                brand: 'AMD',
+                price: 35900,
+                image: '<img src="images/AMD RX 7900 XTX.jfif">',
+                specs: {
+                    'Stream Processors': '6,144',
+                    'Game Clock': '2,300 MHz',
+                    'Boost Clock': '2,500 MHz',
+                    'Memory': '24GB GDDR6',
+                    'Memory Bus': '384-bit',
+                    'Memory Bandwidth': '960 GB/s',
+                    'TDP': '355W',
+                    'Architecture': 'RDNA 3',
+                    'Process': '5nm TSMC',
+                    'Ray Tracing': 'RDNA 3 RT'
+                },
+                performance: {
+                    '4K Gaming': '85 FPS (avg)',
+                    '1440p Gaming': '130 FPS (avg)',
+                    '1080p Gaming': '180 FPS (avg)',
+                    'Ray Tracing': '80/100'
+                }
+            },
+            'gpu-rtx4070ti': {
+                name: 'NVIDIA RTX 4070 Ti',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 28900,
+                image: '<img src="images/NVIDIA RTX 4070 Ti.jfif">',
+                specs: {
+                    'CUDA Cores': '7,680',
+                    'Base Clock': '2,310 MHz',
+                    'Boost Clock': '2,610 MHz',
+                    'Memory': '12GB GDDR6X',
+                    'Memory Bus': '192-bit',
+                    'Memory Bandwidth': '504.2 GB/s',
+                    'TDP': '285W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '75 FPS (avg)',
+                    '1440p Gaming': '120 FPS (avg)',
+                    '1080p Gaming': '165 FPS (avg)',
+                    'Ray Tracing': '85/100'
+                }
+            },
+            'gpu-rx7700xt': {
+                name: 'AMD RX 7700 XT',
+                category: 'GPU',
+                brand: 'AMD',
+                price: 18900,
+                image: '<img src="images/AMD RX 7700 XT.jfif">',
+                specs: {
+                    'Stream Processors': '3,456',
+                    'Game Clock': '2,171 MHz',
+                    'Boost Clock': '2,544 MHz',
+                    'Memory': '12GB GDDR6',
+                    'Memory Bus': '192-bit',
+                    'Memory Bandwidth': '432 GB/s',
+                    'TDP': '245W',
+                    'Architecture': 'RDNA 3',
+                    'Process': '5nm TSMC',
+                    'Ray Tracing': 'RDNA 3 RT'
+                },
+                performance: {
+                    '4K Gaming': '60 FPS (avg)',
+                    '1440p Gaming': '100 FPS (avg)',
+                    '1080p Gaming': '140 FPS (avg)',
+                    'Ray Tracing': '70/100'
+                }
+            },
+            'gpu-rtx4060ti': {
+                name: 'NVIDIA RTX 4060 Ti',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 19900,
+                image: '<img src="images/NVIDIA RTX 4060 Ti.jfif">',
+                specs: {
+                    'CUDA Cores': '4,352',
+                    'Base Clock': '2,310 MHz',
+                    'Boost Clock': '2,535 MHz',
+                    'Memory': '16GB GDDR6',
+                    'Memory Bus': '128-bit',
+                    'Memory Bandwidth': '288 GB/s',
+                    'TDP': '165W',
+                    'Architecture': 'Ada Lovelace',
+                    'Process': '4nm TSMC',
+                    'Ray Tracing': 'Gen 3'
+                },
+                performance: {
+                    '4K Gaming': '50 FPS (avg)',
+                    '1440p Gaming': '85 FPS (avg)',
+                    '1080p Gaming': '130 FPS (avg)',
+                    'Ray Tracing': '75/100'
+                }
+            },
+            'gpu-rtx3060ti': {
+                name: 'NVIDIA RTX 3060 Ti',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 14900,
+                image: '<img src="images/NVIDIA RTX 3060 Ti.jfif">',
+                specs: {
+                    'CUDA Cores': '4,864',
+                    'Base Clock': '1,410 MHz',
+                    'Boost Clock': '1,665 MHz',
+                    'Memory': '8GB GDDR6',
+                    'Memory Bus': '256-bit',
+                    'Memory Bandwidth': '448 GB/s',
+                    'TDP': '200W',
+                    'Architecture': 'Ampere',
+                    'Process': '8nm Samsung',
+                    'Ray Tracing': 'Gen 2'
+                },
+                performance: {
+                    '4K Gaming': '45 FPS (avg)',
+                    '1440p Gaming': '80 FPS (avg)',
+                    '1080p Gaming': '120 FPS (avg)',
+                    'Ray Tracing': '70/100'
+                }
+            },
+            'gpu-rx6600xt': {
+                name: 'AMD RX 6600 XT',
+                category: 'GPU',
+                brand: 'AMD',
+                price: 11900,
+                image: '<img src="images/AMD RX 6600 XT.jfif">',
+                specs: {
+                    'Stream Processors': '2,048',
+                    'Game Clock': '2,359 MHz',
+                    'Boost Clock': '2,589 MHz',
+                    'Memory': '8GB GDDR6',
+                    'Memory Bus': '128-bit',
+                    'Memory Bandwidth': '256 GB/s',
+                    'TDP': '160W',
+                    'Architecture': 'RDNA 2',
+                    'Process': '7nm TSMC',
+                    'Ray Tracing': 'RDNA 2 RT'
+                },
+                performance: {
+                    '4K Gaming': '35 FPS (avg)',
+                    '1440p Gaming': '70 FPS (avg)',
+                    '1080p Gaming': '110 FPS (avg)',
+                    'Ray Tracing': '60/100'
+                }
+            },
+            'gpu-gtx1660super': {
+                name: 'NVIDIA GTX 1660 Super',
+                category: 'GPU',
+                brand: 'NVIDIA',
+                price: 8900,
+                image: '<img src="images/NVIDIA GTX 1660 Super.jfif">',
+                specs: {
+                    'CUDA Cores': '1,408',
+                    'Base Clock': '1,530 MHz',
+                    'Boost Clock': '1,785 MHz',
+                    'Memory': '6GB GDDR6',
+                    'Memory Bus': '192-bit',
+                    'Memory Bandwidth': '336 GB/s',
+                    'TDP': '125W',
+                    'Architecture': 'Turing',
+                    'Process': '12nm TSMC',
+                    'Ray Tracing': 'None'
+                },
+                performance: {
+                    '4K Gaming': '25 FPS (avg)',
+                    '1440p Gaming': '50 FPS (avg)',
+                    '1080p Gaming': '85 FPS (avg)',
+                    'Ray Tracing': '0/100'
+                }
+            },
+            // RAM Products
+            'ram-corsair-dominator': {
+                name: 'Corsair Dominator Platinum RGB 32GB',
+                category: 'RAM',
+                brand: 'Corsair',
+                price: 8900,
+                image: '<img src="images/Corsair Dominator RGB 32GB.jfif">',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR5',
+                    'Speed': '5600 MHz',
+                    'Latency': 'CL36',
+                    'Voltage': '1.25V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum + RGB',
+                    'Profile': 'XMP 3.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '89.6 GB/s',
+                    'Gaming Performance': '95/100',
+                    'Productivity': '98/100'
+                }
+            },
+            'ram-gskill-z5': {
+                name: 'G.Skill Trident Z5 32GB',
+                category: 'RAM',
+                brand: 'G.Skill',
+                price: 6900,
+                image: '<img src="images/G.Skill Trident Z5 32GB.jfif">',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR5',
+                    'Speed': '6000 MHz',
+                    'Latency': 'CL30',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum',
+                    'Profile': 'XMP 3.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '96 GB/s',
+                    'Gaming Performance': '92/100',
+                    'Productivity': '95/100'
+                }
+            },
+            'ram-corsair-lpx': {
+                name: 'Corsair Vengeance LPX 32GB',
+                category: 'RAM',
+                brand: 'Corsair',
+                price: 3900,
+                image: '<img src="images/Corsair Vengeance LPX 32GB.jfif">',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '88/100',
+                    'Productivity': '85/100'
+                }
+            },
+            'ram-teamgroup-vulcan': {
+                name: 'Team T-Force Vulcan Z 32GB',
+                category: 'RAM',
+                brand: 'Team',
+                price: 3290,
+                image: '<img src="images/Team T-Force Vulcan Z 32GB.jfif">',
+                specs: {
+                    'Capacity': '32GB (2x16GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Gray',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '87/100',
+                    'Productivity': '90/100'
+                }
+            },
+            'ram-crucial-ballistix': {
+                name: 'Crucial Ballistix 16GB',
+                category: 'RAM',
+                brand: 'Crucial',
+                price: 2190,
+                image: '<img src="images/Crucial Ballistix 16GB.jfif">',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3600 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Black',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '57.6 GB/s',
+                    'Gaming Performance': '85/100',
+                    'Productivity': '82/100'
+                }
+            },
+            'ram-adata-xpg': {
+                name: 'ADATA XPG Spectrix D60G',
+                category: 'RAM',
+                brand: 'ADATA',
+                price: 2190,
+                image: '<img src="images/ADATA XPG Spectrix D60G.jfif">',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3600 MHz',
+                    'Latency': 'CL18',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'RGB Aluminum',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '57.6 GB/s',
+                    'Gaming Performance': '90/100',
+                    'Productivity': '88/100'
+                }
+            },
+            'ram-kingston-fury': {
+                name: 'Kingston Fury Beast 16GB',
+                category: 'RAM',
+                brand: 'Kingston',
+                price: 1890,
+                image: '<img src="images/Kingston Fury Beast 16GB.jfif">',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Black',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '82/100',
+                    'Productivity': '80/100'
+                }
+            },
+            'ram-gskill-ripjaws': {
+                name: 'G.Skill Ripjaws V 16GB',
+                category: 'RAM',
+                brand: 'G.Skill',
+                price: 1690,
+                image: '<img src="images/G.Skill Ripjaws V 16GB.jfif">',
+                specs: {
+                    'Capacity': '16GB (2x8GB)',
+                    'Type': 'DDR4',
+                    'Speed': '3200 MHz',
+                    'Latency': 'CL16',
+                    'Voltage': '1.35V',
+                    'Form Factor': 'DIMM',
+                    'Heat Spreader': 'Aluminum',
+                    'Profile': 'XMP 2.0',
+                    'Warranty': 'Lifetime'
+                },
+                performance: {
+                    'Bandwidth': '51.2 GB/s',
+                    'Gaming Performance': '85/100',
+                    'Productivity': '82/100'
+                }
+            },
+            // Motherboard Products
+            'mb-asus-z790e': {
+                name: 'ASUS ROG Strix Z790-E',
+                category: 'Motherboard',
+                brand: 'ASUS',
+                price: 18900,
+                image: '<img src="images/ASUS ROG Strix Z790-E.jfif">',
+                specs: {
+                    'Socket': 'LGA1700',
+                    'Chipset': 'Intel Z790',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR5-7800+ (OC)',
+                    'PCIe Slots': '3x PCIe 5.0 x16, 1x PCIe 4.0 x16',
+                    'M.2 Slots': '4x M.2 (PCIe 4.0)',
+                    'USB Ports': '10x USB-A, 4x USB-C',
+                    'Network': '2.5Gb Ethernet, WiFi 6E',
+                    'Audio': 'SupremeFX 7.1'
+                },
+                features: [
+                    'AI Overclocking',
+                    'ASUS OptiMem III',
+                    'ProCool II Power Connectors',
+                    'Q-Design Features',
+                    'Aura Sync RGB'
+                ]
+            },
+            'mb-msi-x670e': {
+                name: 'MSI MAG X670E Tomahawk',
+                category: 'Motherboard',
+                brand: 'MSI',
+                price: 12900,
+                image: '<img src="images/MSI MAG X670E Tomahawk.jfif">',
+                specs: {
+                    'Socket': 'AM5',
+                    'Chipset': 'AMD X670E',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR5-6400+ (OC)',
+                    'PCIe Slots': '2x PCIe 5.0 x16, 2x PCIe 4.0 x1',
+                    'M.2 Slots': '4x M.2 (PCIe 4.0)',
+                    'USB Ports': '8x USB-A, 3x USB-C',
+                    'Network': '2.5Gb Ethernet, WiFi 6E',
+                    'Audio': 'Realtek ALC4080'
+                },
+                features: [
+                    'Steel Armor PCIe Slots',
+                    'Extended Heatsink Design',
+                    'DDR5 Boost',
+                    'Mystic Light RGB'
+                ]
+            },
+            'mb-gigabyte-b650': {
+                name: 'Gigabyte B650 Aorus Elite',
+                category: 'Motherboard',
+                brand: 'Gigabyte',
+                price: 6900,
+                image: '<img src="images/Gigabyte B650 Aorus Elite.jfif">',
+                specs: {
+                    'Socket': 'AM5',
+                    'Chipset': 'AMD B650',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR5-6400+ (OC)',
+                    'PCIe Slots': '1x PCIe 5.0 x16, 2x PCIe 4.0 x1',
+                    'M.2 Slots': '3x M.2 (PCIe 4.0)',
+                    'USB Ports': '8x USB-A, 2x USB-C',
+                    'Network': 'Realtek 2.5Gb Ethernet, WiFi 6E',
+                    'Audio': 'Realtek ALC1220'
+                },
+                features: [
+                    'Smart Fan 6',
+                    'Ultra Durable Design',
+                    'RGB Fusion 2.0',
+                    'Q-Flash Plus'
+                ]
+            },
+            'mb-msi-b550': {
+                name: 'MSI MAG B550 Tomahawk',
+                category: 'Motherboard',
+                brand: 'MSI',
+                price: 5490,
+                image: '<img src="images/MSI MAG B550 Tomahawk.jfif">',
+                specs: {
+                    'Socket': 'AM4',
+                    'Chipset': 'AMD B550',
+                    'Form Factor': 'ATX',
+                    'Memory Slots': '4x DDR4',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR4-4400+ (OC)',
+                    'PCIe Slots': '2x PCIe 4.0 x16, 3x PCIe 3.0 x1',
+                    'M.2 Slots': '2x M.2 (PCIe 4.0)',
+                    'USB Ports': '8x USB-A, 2x USB-C',
+                    'Network': 'Realtek 2.5Gb Ethernet',
+                    'Audio': 'Realtek ALC1200'
+                },
+                features: [
+                    'Steel Armor PCIe Slots',
+                    'Core Boost Technology',
+                    'DDR4 Boost',
+                    'Mystic Light RGB'
+                ]
+            },
+            'mb-asrock-b760m': {
+                name: 'ASRock B760M Pro RS',
+                category: 'Motherboard',
+                brand: 'ASRock',
+                price: 3490,
+                image: '<img src="images/ASRock B760M Pro RS.jfif">',
+                specs: {
+                    'Socket': 'LGA1700',
+                    'Chipset': 'Intel B760',
+                    'Form Factor': 'Micro-ATX',
+                    'Memory Slots': '4x DDR4/DDR5',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR4-3200, DDR5-4800',
+                    'PCIe Slots': '1x PCIe 5.0 x16, 2x PCIe 3.0 x1',
+                    'M.2 Slots': '2x M.2 (PCIe 4.0)',
+                    'USB Ports': '6x USB-A, 2x USB-C',
+                    'Network': 'Gigabit Ethernet',
+                    'Audio': 'Realtek ALC897'
+                },
+                features: [
+                    'Steel Slot Armor',
+                    'Polychrome RGB',
+                    'Dr.MOS Power Design',
+                    'Full Spike Protection'
+                ]
+            },
+            'mb-asus-b450': {
+                name: 'ASUS TUF Gaming B450M',
+                category: 'Motherboard',
+                brand: 'ASUS',
+                price: 2990,
+                image: '<img src="images/ASUS TUF Gaming B450M.jfif">',
+                specs: {
+                    'Socket': 'AM4',
+                    'Chipset': 'AMD B450',
+                    'Form Factor': 'Micro-ATX',
+                    'Memory Slots': '4x DDR4',
+                    'Max Memory': '128GB',
+                    'Memory Speed': 'DDR4-3200+ (OC)',
+                    'PCIe Slots': '1x PCIe 3.0 x16, 2x PCIe 2.0 x1',
+                    'M.2 Slots': '1x M.2 (PCIe 3.0)',
+                    'USB Ports': '6x USB-A, 1x USB-C',
+                    'Network': 'Realtek Gigabit Ethernet',
+                    'Audio': 'Realtek ALC887'
+                },
+                features: [
+                    'TUF Protection',
+                    'SafeSlot Core',
+                    'ESD Guards',
+                    'TUF LANGuard'
+                ]
+            }
+        };
+
+        // Comparison array to store selected products
+        let comparisonList = [];
+
+        // Function to view product details
+        function viewProductDetails(productId) {
+            const product = productDatabase[productId];
+            if (!product) return;
+
+            const modal = document.getElementById('productDetailsModal');
+            const title = document.getElementById('productTitle');
+            const content = document.getElementById('productDetailsContent');
+
+            title.textContent = product.name;
+
+            let detailsHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <span class="text-4xl">${product.image}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">${product.name}</h3>
+                            <p class="text-gray-600">${product.brand} ${product.category}</p>
+                            <div class="text-2xl font-bold text-blue-600 mt-2">฿${product.price.toLocaleString()}</div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button onclick="addToCompare('${productId}')" class="flex-1 btn-primary text-white px-4 py-2 rounded-lg">
+                                เพิ่มเปรียบเทียบ
+                            </button>
+                            <button onclick="closeProductDetails()" class="flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200">
+                                ปิด
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">ข้อมูลจำเพาะ</h4>
+                        <div class="space-y-3">
+            `;
+
+            // Add specifications
+            for (const [key, value] of Object.entries(product.specs)) {
+                detailsHTML += `
+                    <div class="flex justify-between py-2 border-b border-gray-100">
+                        <span class="text-gray-600">${key}:</span>
+                        <span class="font-medium text-gray-900">${value}</span>
+                    </div>
+                `;
+            }
+
+            // Add performance data if available
+            if (product.performance) {
+                detailsHTML += `
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4 mt-6">ประสิทธิภาพ</h4>
+                        <div class="space-y-3">
+                `;
+                
+                for (const [key, value] of Object.entries(product.performance)) {
+                    detailsHTML += `
+                        <div class="flex justify-between py-2 border-b border-gray-100">
+                            <span class="text-gray-600">${key}:</span>
+                            <span class="font-medium text-gray-900">${value}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            // Add features if available (for motherboards)
+            if (product.features) {
+                detailsHTML += `
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4 mt-6">คุณสมบัติพิเศษ</h4>
+                        <ul class="space-y-2">
+                `;
+                
+                product.features.forEach(feature => {
+                    detailsHTML += `<li class="flex items-center text-gray-700"><span class="text-green-500 mr-2">✓</span>${feature}</li>`;
+                });
+                
+                detailsHTML += '</ul>';
+            }
+
+            detailsHTML += `
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            content.innerHTML = detailsHTML;
+            modal.style.display = 'flex';
+        }
+
+        // Function to close product details modal
+        function closeProductDetails() {
+            document.getElementById('productDetailsModal').style.display = 'none';
+        }
+
+        // Function to add product to comparison
+        function addToCompare(productId) {
+            const product = productDatabase[productId];
+            if (!product) return;
+
+            // Check if already in comparison
+            if (comparisonList.find(item => item.id === productId)) {
+                showNotification('สินค้านี้อยู่ในรายการเปรียบเทียบแล้ว', 'warning');
+                return;
+            }
+
+            // Check if comparison list is full
+            if (comparisonList.length >= 4) {
+                showNotification('สามารถเปรียบเทียบได้สูงสุด 4 รายการ', 'error');
+                return;
+            }
+
+            // Add to comparison
+            comparisonList.push({
+            id: productId,
+            ...product
+            });
+
+            updateComparisonPanel();
+            showNotification(`เพิ่ม ${product.name} ในรายการเปรียบเทียบแล้ว`, 'success');
+        }
+
+        // Function to update comparison panel
+        function updateComparisonPanel() {
+            const panel = document.getElementById('comparisonPanel');
+            const count = document.getElementById('compareCount');
+            const items = document.getElementById('compareItems');
+            const compareBtn = document.getElementById('compareBtn');
+
+            count.textContent = comparisonList.length;
+
+            if (comparisonList.length > 0) {
+                panel.style.transform = 'translateY(0)';
+                
+                items.innerHTML = comparisonList.map(item => `
+                    <div class="flex items-center bg-gray-100 rounded-lg px-3 py-2">
+                        <span class="mr-2">${item.image}</span>
+                        <span class="text-sm font-medium">${item.name.substring(0, 20)}...</span>
+                        <button onclick="removeFromCompare('${item.id}')" class="ml-2 text-red-500 hover:text-red-700">×</button>
+                    </div>
+                `).join('');
+
+                compareBtn.disabled = comparisonList.length < 2;
+                compareBtn.classList.toggle('opacity-50', comparisonList.length < 2);
+            } else {
+                panel.style.transform = 'translateY(100%)';
+            }
+        }
+
+        // Function to remove from comparison
+        function removeFromCompare(productId) {
+            comparisonList = comparisonList.filter(item => item.id !== productId);
+            updateComparisonPanel();
+        }
+
+        // Function to clear comparison
+        function clearComparison() {
+            comparisonList = [];
+            updateComparisonPanel();
+        }
+
+        // Function to show detailed comparison
+        function showDetailedComparison() {
+            if (comparisonList.length < 2) return;
+            
+            // Create comparison table
+            let comparisonHTML = `
+                <div class="bg-white rounded-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">เปรียบเทียบสินค้า</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="border-b-2 border-gray-200">
+                                    <th class="text-left py-3 px-4 font-semibold text-gray-900">รายการ</th>
+            `;
+
+            // Add product headers
+            comparisonList.forEach(product => {
+                comparisonHTML += `
+                    <th class="text-center py-3 px-4 min-w-[200px]">
+                        <div class="flex flex-col items-center">
+                            <img src="${product.image}" class="w-16 h-16 object-contain">
+                            <div class="font-semibold text-gray-900">${product.name}</div>
+                            <div class="text-lg font-bold text-blue-600">฿${product.price.toLocaleString()}</div>
+                        </div>
+                    </th>
+                `;
+            });
+
+            comparisonHTML += `
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+
+            // Get all unique spec keys
+            const allSpecs = new Set();
+            comparisonList.forEach(product => {
+                Object.keys(product.specs).forEach(spec => allSpecs.add(spec));
+            });
+
+            // Add spec rows
+            allSpecs.forEach(spec => {
+                comparisonHTML += `
+                    <tr class="border-b border-gray-100">
+                        <td class="py-3 px-4 font-medium text-gray-700">${spec}</td>
+                `;
+                
+                comparisonList.forEach(product => {
+                    const value = product.specs[spec] || '-';
+                    comparisonHTML += `<td class="py-3 px-4 text-center text-gray-900">${value}</td>`;
+                });
+                
+                comparisonHTML += '</tr>';
+            });
+
+            comparisonHTML += `
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button onclick="closeDetailedComparison()" class="btn-primary text-white px-6 py-2 rounded-lg">
+                            ปิด
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Show in modal
+            const modal = document.createElement('div');
+            modal.id = 'detailedComparisonModal';
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg max-w-6xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                    ${comparisonHTML}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Function to close detailed comparison
+        function closeDetailedComparison() {
+            const modal = document.getElementById('detailedComparisonModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-white z-50 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const productModal = document.getElementById('productDetailsModal');
+            const comparisonModal = document.getElementById('detailedComparisonModal');
+            
+            if (event.target === productModal) {
+                closeProductDetails();
+            }
+            if (event.target === comparisonModal) {
+                closeDetailedComparison();
+            }
+        }
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeProductDetails();
+                closeDetailedComparison();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9710dfbff640f305',t:'MTc1NTUxNDQ3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
